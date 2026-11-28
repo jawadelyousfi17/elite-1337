@@ -58,7 +58,8 @@ services:
       - "${HTTPS_PORT:-443}:443"
       - "${HTTPS_PORT:-443}:443/udp"
     volumes:
-      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      # The folder, not the file: git replaces the file on pull and a file mount would keep the old copy.
+      - ./docker:/etc/caddy:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on:

@@ -33,6 +33,18 @@ Or with the `Makefile` shortcuts: `make env`, fill in `.env.docker`, then `make 
 ## Data and updates
 
 - Postgres data lives in the `pgdata` volume, the app's data cache (rankings, stats) in `next-cache`, certificates in `caddy-data`. A restart keeps all three, so the rankings are not downloaded again.
-- Update: `git pull && docker compose --env-file .env.docker up -d --build`.
+- Update: `./scripts/deploy-docker.sh` (pulls main, rebuilds, keeps the old app serving during the build). Or deploy on every push, below.
 - Back up the database: `docker compose --env-file .env.docker exec postgres pg_dump -U elite elite > backup.sql`.
 - Remove everything, including data: `docker compose --env-file .env.docker down -v`.
+
+## Deploy on every push (optional)
+
+`.github/workflows/deploy-vps.yml` runs after each push to `main` and SSHes into the server, which runs `scripts/deploy-docker.sh`. Without the secrets below it skips itself.
+
+1. Make a key just for deploys and pin it to the script, so it can do nothing else. On the server:
+   ```sh
+   ssh-keygen -t ed25519 -N "" -C github-deploy -f deploy_key
+   echo "command=\"$HOME/elite-1337/scripts/deploy-docker.sh\",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding $(cat deploy_key.pub)" >> ~/.ssh/authorized_keys
+   ```
+2. In GitHub → Settings → Secrets and variables → Actions, add `VPS_HOST` (server IP), `VPS_USER` (`ubuntu`), `VPS_SSH_KEY` (contents of `deploy_key`) and `VPS_KNOWN_HOSTS` (output of `ssh-keyscan -t ed25519 <server IP>`). Then delete `deploy_key` from the server.
+3. Port 22 must be reachable from GitHub. Run it by hand from the Actions tab (Run workflow) to test.
