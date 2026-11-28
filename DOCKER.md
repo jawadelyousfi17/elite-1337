@@ -25,8 +25,8 @@ docker compose --env-file .env.docker logs -f app
 
 Or with the `Makefile` shortcuts: `make env`, fill in `.env.docker`, then `make up` and `make logs`. Run `make` to list them all (`down`, `update`, `backup`, `restore FILE=...`, `psql`, `logs-caddy`, `clean`...). `make backup` writes to `backups/` (gitignored).
 
-- `DOMAIN` must point at the machine (DNS A record) for Caddy to get a Let's Encrypt certificate. Use `localhost` to try it locally (Caddy issues a local certificate; your browser will warn).
-- `SITE_URL` is the public URL. Register `SITE_URL/api/auth/callback/42` as a redirect URI in your 42 application.
+- `DOMAIN` is the bare domain (`example.com`). Both it and `www.DOMAIN` must point at the machine (DNS A records) for Caddy to get Let's Encrypt certificates. `www.DOMAIN` is the main address; the bare domain redirects to it. Use `localhost` to try it locally (Caddy issues a local certificate; your browser will warn).
+- `SITE_URL` is the public URL, `https://www.DOMAIN`. Register `SITE_URL/api/auth/callback/42` as a redirect URI in your 42 application.
 - Use a **separate 42 application** from production: the 1,200 requests/hour budget is per application.
 - Ports 80/443 can be changed with `HTTP_PORT` / `HTTPS_PORT`.
 

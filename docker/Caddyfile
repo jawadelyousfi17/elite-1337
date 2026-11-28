@@ -1,10 +1,11 @@
 # Reverse proxy with automatic HTTPS (Let's Encrypt for a real domain, a local certificate for "localhost").
-{$DOMAIN} {
+# www.{$DOMAIN} is the main address; set SITE_URL to https://www.{$DOMAIN}. Needs DNS records for both names.
+www.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy app:3000
 }
 
-# www gets its own certificate and redirects to the main domain. Needs a DNS record for www.{$DOMAIN}.
-www.{$DOMAIN} {
-	redir https://{$DOMAIN}{uri} permanent
+# The bare domain gets its own certificate and redirects to www, keeping the path.
+{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
 }
