@@ -2233,6 +2233,68 @@ html:not([data-floating-new]) .menu-new{display:none}
 @media(max-width:520px){.as-pages li{grid-template-columns:minmax(0,96px) minmax(0,1fr) 72px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.as-online i{animation:none}}
 
+/* Navbar command center (ns-): round button like the announcements; a wide dialog with students, projects, shortcuts and a student card. "/" or Ctrl/Cmd+K opens it. */
+.ns-button{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border:0;border-radius:999px;background:#202020;color:#f2f2f2;cursor:pointer;transition:background .18s}
+.ns-button:hover,.ns-button[data-state=open]{background:#2b2b2b}
+.ns-button:focus-visible{outline:3px solid #cafbd2;outline-offset:3px}
+.ns-overlay{position:fixed;inset:0;z-index:90;background:#000000a6;backdrop-filter:blur(6px);animation:ns-fade .18s}
+.ns-dialog{--ns-bg:#141414;--ns-shade:#000c;position:fixed;z-index:91;top:min(12vh,110px);left:50%;width:min(680px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 2*min(12vh,110px)));display:flex;flex-direction:column;transform:translateX(-50%);padding:12px;border:1px solid #ffffff14;border-radius:23px;background:#141414;box-shadow:0 30px 80px -24px #000;color:#f2f2f2;outline:0;animation:ns-in .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes ns-in{from{opacity:0;transform:translate(-50%,-8px) scale(.98)}}
+@keyframes ns-fade{from{opacity:0}}
+.ns-field{display:flex;align-items:center;gap:10px;flex-shrink:0;height:58px;margin:-12px -12px 0;padding:0 16px 0 24px;border-bottom:1px solid #ffffff14}
+.ns-field-icon{flex-shrink:0;color:#fff}
+.ns-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:17px}
+.ns-field input::placeholder{color:#8a8a8a}
+.ns-clear{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:#2b2b2b;color:#cfcfcf;cursor:pointer}
+.ns-dialog kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#2b2b2b;color:#cfcfcf;font:inherit;font-size:12px;font-weight:500}
+.ns-kbd{margin-right:8px}
+.ns-results{flex:1;min-height:0;overflow-y:auto;margin-top:8px;padding:2px}
+/* No visible scrollbar; a soft shadow at the bottom (and top once scrolled) shows more items are there. The covers scroll with the content, the shadows stay put. */
+.ns-results{scrollbar-width:none;background:linear-gradient(var(--ns-bg) 30%,transparent) top/100% 36px no-repeat local,linear-gradient(transparent,var(--ns-bg) 70%) bottom/100% 36px no-repeat local,radial-gradient(farthest-side at 50% 0,var(--ns-shade),transparent) top/100% 14px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,var(--ns-shade),transparent) bottom/100% 14px no-repeat scroll}
+.ns-results::-webkit-scrollbar{display:none}
+.ns-section+.ns-section{margin-top:6px}
+.ns-section h3{display:flex;align-items:center;gap:5px;margin:10px 10px 4px;color:#8a8a8a;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.ns-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;cursor:pointer}
+.ns-item.is-active{background:#2b2b2b}
+.ns-item-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#fff;color:#000}
+.ns-item-icon[class*=is-]{color:#0a0a0a}
+.ns-item-icon.is-mint{background:#bff5c8}.ns-item-icon.is-yellow{background:#fff0b5}.ns-item-icon.is-red{background:#ff8a8f}.ns-item-icon.is-peach{background:#ffc9a8}.ns-item-icon.is-lilac{background:#edc5f9}.ns-item-icon.is-sky{background:#b9dcff}.ns-item-icon.is-lemon{background:#f4f7a1}.ns-item-icon.is-cyan{background:#b5f1f1}
+.ns-item-icon:has(.avatar){border-radius:999px;background:none}
+.ns-item-icon .avatar{border-radius:999px;width:32px!important;height:32px!important;background:#2b2b2b;color:#d0d0d0}
+.ns-item-text{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
+.ns-item-text b{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-item-text small{color:#8a8a8a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-item em{padding:2px 8px;border-radius:999px;background:#202020;color:#cfcfcf;font-size:11px;font-style:normal;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ns-item em.is-lost{background:#3a1416;color:#ff8a8f}
+.ns-hint{margin:14px 12px;color:#8a8a8a;font-size:13px}
+/* Student results look like leaderboard rows: bigger round avatar, "Level · cohort · campus", the cohort rank in its pastel circle. */
+.ns-item.is-student{gap:14px;padding:9px 10px}
+.ns-item.is-student .ns-item-icon{flex:0 0 40px;width:40px;height:40px}
+.ns-item.is-student .ns-item-icon .avatar{width:40px!important;height:40px!important}
+.ns-item.is-student .ns-item-text>b{font-size:15px}
+.ns-item.is-student .ns-item-text small{margin-top:4px}
+.ns-item.is-student .ns-item-text small b{color:#cfcfcf;font-size:12px;font-weight:400}
+.ns-item-text>b{display:flex;align-items:center;gap:6px;min-width:0}
+.ns-flag{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;padding:1px 7px;border-radius:999px;font-size:11px;font-style:normal;font-weight:500;color:#0a0a0a}
+.ns-flag.is-frozen{background:#b9dcff}.ns-flag.is-waiting{background:#fff0b5}.ns-flag.is-locked{background:#ffc9a8}
+.ns-lost{display:inline-flex;align-items:center;flex-shrink:0;height:32px;padding:0 12px;border-radius:999px;background:#ff8a8f;color:#1a0507;font-size:13px;font-weight:500}
+.ns-item.is-lost{background:#2a1416}.ns-item.is-lost.is-active{background:#3a1a1d}
+.ns-item.is-lost .ns-item-text small{color:#c98a8d}
+.ns-rankball{display:grid;place-items:center;flex-shrink:0;height:32px;min-width:32px;padding:0 6px;border-radius:999px;background:var(--pastel);color:#060606;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.ns-intra{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;height:32px;padding:0 12px;border-radius:999px;background:#202020;color:#f2f2f2;font-size:12px;font-weight:500;text-decoration:none}
+.ns-intra:hover{background:#333}
+.ns-intra:focus-visible{outline:3px solid #cafbd2;outline-offset:2px}
+@media(max-width:1023px){.ns-button{width:46px;height:46px}}
+@media(max-width:600px){.ns-dialog{top:12px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.ns-intra{padding:0 7px}}
+@media(prefers-reduced-motion:reduce){.ns-dialog,.ns-overlay{animation:none}.ns-button{transition:none}}
+html[data-tw-light]:not(:has(.landing)) .ns-field-icon{color:#141414}
+html[data-tw-light]:not(:has(.landing)) .ns-item em.is-lost{background:#ff8a8f26;color:#b4232b}
+html[data-tw-light]:not(:has(.landing)) .ns-overlay{background:#0000004d}
+html[data-tw-light]:not(:has(.landing)) .ns-item.is-lost{background:#ffe9ea!important}html[data-tw-light]:not(:has(.landing)) .ns-item.is-lost.is-active{background:#ffd9db!important}html[data-tw-light]:not(:has(.landing)) .ns-item.is-lost .ns-item-text small{color:#a0454b}
+html[data-tw-light]:not(:has(.landing)) .ns-item-icon:not([class*=is-]){background:#111;color:#fff}
+html[data-tw-surface]:not(:has(.landing)) .ns-dialog{--ns-bg:var(--tw-card)}
+html[data-tw-light]:not(:has(.landing)) .ns-dialog{--ns-bg:#fff;--ns-shade:#0003}
+
 /* Navbar announcements (ann-): round button like the theme toggle, panel of open promos on hover or tap. */
 .ann{position:relative;flex-shrink:0}
 .ann-button{position:relative;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:999px;background:#202020;color:#f2f2f2;cursor:pointer;transition:background .18s}
