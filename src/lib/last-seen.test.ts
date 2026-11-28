@@ -31,6 +31,31 @@ describe('loadLastSeen caching', () => {
     expect(seen.get(1)).toBe('2026-01-01T00:00:00Z');
   });
 
+  it('runs one lookup at a time, so a cold list never floods the shared 42 queue', async () => {
+    store.clear();
+    let open = 0, most = 0;
+    const api = await import('./fortytwo-api');
+    const original = api.fortyTwoApi.userLastSession;
+    api.fortyTwoApi.userLastSession = async (id: number) => { open++; most = Math.max(most, open); await new Promise((resolve) => setTimeout(resolve, 5)); open--; return `2026-0${id}-01T00:00:00Z`; };
+    const { loadLastSeen } = await import('./last-seen');
+    const seen = await loadLastSeen([1, 2, 3, 4, 5], 1_000);
+    api.fortyTwoApi.userLastSession = original;
+    expect(most).toBe(1);
+    expect(seen.size).toBe(5);
+  });
+
+  it('stops waiting at the budget and keeps looking up in the background', async () => {
+    store.clear();
+    const api = await import('./fortytwo-api');
+    const original = api.fortyTwoApi.userLastSession;
+    api.fortyTwoApi.userLastSession = async (id: number) => { await new Promise((resolve) => setTimeout(resolve, 20)); return `2026-0${id}-01T00:00:00Z`; };
+    const { loadLastSeen } = await import('./last-seen');
+    expect((await loadLastSeen([1, 2, 3, 4, 5], 30)).size).toBeLessThan(5);
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    api.fortyTwoApi.userLastSession = original;
+    expect((await loadLastSeen([1, 2, 3, 4, 5], 0)).size).toBe(5);
+  });
+
   it('does not cache a failed lookup, so the next visit retries it', async () => {
     store.clear();
     const api = await import('./fortytwo-api');
