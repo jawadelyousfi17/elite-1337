@@ -1692,6 +1692,12 @@ main[data-pending]{cursor:progress}
 @media(max-width:600px){.ac-add{align-items:stretch;flex-direction:column}.ac-add label{padding:0}.ac-add button{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ac-toggle i,.ac-toggle i::after{transition:none}}
 html[data-tw-light]:not(:has(.landing)) .ac-toggle[data-on]{color:#1d6b3a}
+/* User access: pending "Remove me" request */
+.ac-request{max-width:280px;margin-top:8px}
+.ac-request-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#ff8a8f1a;color:#ff9fa3;font-size:11px;font-weight:600}
+.ac-request time{margin-left:7px;color:#777;font-size:10px}
+.ac-request p{margin:5px 0 0;color:#9a9a9a;font-size:12px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+html[data-tw-light]:not(:has(.landing)) .ac-request-badge{color:#b4232b}
 
 /* Try hack me: desktop-only pill above Feedback (shares .fb-pill), its dialog, and the HACKER badge. */
 /* Stacked: at rest only two layers show, Feedback in front and one thin edge behind it (Try hack me, with Hide me hidden

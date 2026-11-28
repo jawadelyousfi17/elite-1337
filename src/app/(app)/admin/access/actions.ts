@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { requireStudent } from '@/lib/guard';
 import { clearUserControl, isAccessAdmin, setUserControl } from '@/lib/user-controls';
+import { markHideRequestDone } from '@/lib/hide-requests';
 
 const loginSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{2,40}$/);
 const fieldSchema = z.enum(['admin', 'hacker', 'anonymized', 'allowed']);
@@ -21,6 +22,7 @@ export async function updateUserControl(form: FormData) {
   if (!login.success || !field.success || !value.success) redirect('/admin/access?result=invalid');
   if (login.data === by && (field.data === 'admin' || field.data === 'allowed' || field.data === 'anonymized')) redirect('/admin/access?result=self');
   const saved = await setUserControl(login.data, field.data, value.data === 'true', by);
+  if (saved && field.data === 'anonymized' && value.data === 'true') await markHideRequestDone(login.data);
   redirect(`/admin/access?result=${saved ? 'saved' : 'unavailable'}`);
 }
 

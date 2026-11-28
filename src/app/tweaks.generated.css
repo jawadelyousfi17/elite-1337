@@ -385,6 +385,7 @@ html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i{background:#3762
 html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i::after{background:#cafbd2!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-remove{background:#ff8a8f12!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-remove:hover{background:#ff8a8f22!important}
+html[data-tw-surface]:not(:has(.landing)) .ac-request-badge{background:#ff8a8f1a!important}
 html[data-tw-surface]:not(:has(.landing)) .hm-icon{background:#edc5f9!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-icon{background:#ff8a8f!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-contact.is-discord{background:#5865f2!important}
@@ -838,6 +839,7 @@ html[data-tw-radius] .ac-table-wrap{border-radius:calc(18px * var(--tw-r))!impor
 html[data-tw-radius] .ac-toggle i{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ac-toggle i::after{border-radius:50%!important}
 html[data-tw-radius] .ac-remove{border-radius:calc(9px * var(--tw-r))!important}
+html[data-tw-radius] .ac-request-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .hk-contact{border-radius:50%!important}
 html[data-tw-radius] .hk-tip{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .hk-badge{border-radius:var(--tw-pill,999px)!important}
@@ -1354,6 +1356,8 @@ html[data-tw-light]:not(:has(.landing)) .ac-table-wrap{background:#ffffff!import
 html[data-tw-light]:not(:has(.landing)) .ac-table td:first-child small{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-toggle{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-toggle i{background:#d6d6d2!important}
+html[data-tw-light]:not(:has(.landing)) .ac-request time{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .ac-request p{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .hk-rules{color:#3d3d3d!important}
 html[data-tw-light]:not(:has(.landing)) .hk-tip{background:#141414!important;color:#fff!important}
 html[data-tw-light]:not(:has(.landing)) .gh-tip{background:#141414!important;color:#fff!important}
@@ -1627,6 +1631,7 @@ html:not([data-tw-light]):not(:has(.landing)) .ac-toggle[data-on]{color:#a7d8b1!
 html:not([data-tw-light]):not(:has(.landing)) .ac-toggle[data-on] i::after{background:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-remove{background:#d9767b12!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-remove:hover{background:#d9767b22!important}
+html:not([data-tw-light]):not(:has(.landing)) .ac-request-badge{background:#d9767b1a!important}
 html:not([data-tw-light]):not(:has(.landing)) .hm-icon{background:#c9a3d6!important}
 html:not([data-tw-light]):not(:has(.landing)) .hk-icon{background:#d9767b!important}
 html:not([data-tw-light]):not(:has(.landing)) .hk-contact:focus-visible{outline:2px solid #a7d8b1!important}

@@ -77,9 +77,9 @@ export async function userControlSets() {
   };
 }
 
-/** Rows shown in the admin console, including environment-only users. */
-export async function listUserControls(): Promise<UserControl[]> {
-  const found = await rows(), logins = new Set([...envSet('ADMIN_LOGINS'), ...envSet('HACKER_LOGINS'), ...envSet('ANONYMIZED_LOGINS'), ...found.map((row) => row.login)]);
+/** Rows shown in the admin console, including environment-only users and `extra` logins (students who asked to be removed). */
+export async function listUserControls(extra: string[] = []): Promise<UserControl[]> {
+  const found = await rows(), logins = new Set([...envSet('ADMIN_LOGINS'), ...envSet('HACKER_LOGINS'), ...envSet('ANONYMIZED_LOGINS'), ...found.map((row) => row.login), ...extra.map((login) => login.toLowerCase())]);
   return [...logins].sort().map((login) => effective(login, found.find((row) => row.login === login)));
 }
 

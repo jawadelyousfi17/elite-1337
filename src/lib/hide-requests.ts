@@ -40,6 +40,32 @@ export async function saveHideRequest(userId: number, login: string, input: unkn
   }
 }
 
+export type HideRequest = { login: string; reason: string; requestedAt: string };
+
+/** Pending requests by lowercase login, for the User access page; empty when the database is missing or failing. */
+export async function pendingHideRequests(): Promise<Map<string, HideRequest>> {
+  if (!process.env.DATABASE_URL) return new Map();
+  try {
+    await ensureTable();
+    const rows = await sql()`select login, reason, requested_at from hide_requests where status = 'pending' order by requested_at desc`;
+    return new Map(rows.map((row) => [String(row.login).toLowerCase(), { login: String(row.login).toLowerCase(), reason: String(row.reason), requestedAt: new Date(row.requested_at).toISOString() }]));
+  } catch (error) {
+    console.error('Hide requests unavailable:', error instanceof Error ? error.name : 'unknown');
+    return new Map();
+  }
+}
+
+/** Closes a student's request once an admin has made them anonymous; best effort, the anonymous setting is what counts. */
+export async function markHideRequestDone(login: string) {
+  if (!process.env.DATABASE_URL) return;
+  try {
+    await ensureTable();
+    await sql()`update hide_requests set status = 'done' where lower(login) = ${login.toLowerCase()} and status = 'pending'`;
+  } catch (error) {
+    console.error('Hide requests unavailable:', error instanceof Error ? error.name : 'unknown');
+  }
+}
+
 /** Discord webhook body; mentions are disabled so a reason cannot ping anyone. */
 export function hideRequestPayload(login: string, reason: string) {
   return {
