@@ -3,3 +3,8 @@
 	encode zstd gzip
 	reverse_proxy app:3000
 }
+
+# www gets its own certificate and redirects to the main domain. Needs a DNS record for www.{$DOMAIN}.
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
