@@ -35,10 +35,11 @@ function PromoPill({ promo, show, busy, setBusy }: { promo: Promo; show: (shown:
   </div>;
 }
 
-/** Campus promos for the landing top bar (Robotics stays in the navbar only). */
+/** Campus promos for the landing top bar; nothing when no promo is open. */
 export function EventBanner() {
   const [shown, setShown] = usePromoResult();
   const [busy, setBusy] = usePromoBusy();
+  if (!PROMOS.some(promo => promo.landing !== false)) return null;
   return <div className="landing-events">
     {PROMOS.filter(promo => promo.landing !== false).map(promo => <PromoPill key={promo.id} promo={promo} show={setShown} busy={busy === promo.id} setBusy={setBusy}/>)}
     <PromoDialog shown={shown} onClose={() => setShown(null)}/>
