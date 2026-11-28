@@ -8,3 +8,4 @@ node_modules
 *.png
 !public/**/*.png
 report.txt
+backups

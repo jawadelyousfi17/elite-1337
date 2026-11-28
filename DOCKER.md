@@ -15,11 +15,15 @@ Why the proxy: the app uses Neon's HTTP driver (`src/lib/db.ts`), which can't op
 
 ## Run it
 
+You need Docker with the Compose plugin. If `docker compose version` says `unknown flag` or `not a docker command`, install it first: on Ubuntu/Debian `sudo apt install docker-compose-plugin` (from Docker's apt repository), or reinstall Docker with `curl -fsSL https://get.docker.com | sh`.
+
 ```sh
 cp .env.docker.example .env.docker      # gitignored; fill in every value
 docker compose --env-file .env.docker up -d --build
 docker compose --env-file .env.docker logs -f app
 ```
+
+Or with the `Makefile` shortcuts: `make env`, fill in `.env.docker`, then `make up` and `make logs`. Run `make` to list them all (`down`, `update`, `backup`, `restore FILE=...`, `psql`, `logs-caddy`, `clean`...). `make backup` writes to `backups/` (gitignored).
 
 - `DOMAIN` must point at the machine (DNS A record) for Caddy to get a Let's Encrypt certificate. Use `localhost` to try it locally (Caddy issues a local certificate; your browser will warn).
 - `SITE_URL` is the public URL. Register `SITE_URL/api/auth/callback/42` as a redirect URI in your 42 application.
