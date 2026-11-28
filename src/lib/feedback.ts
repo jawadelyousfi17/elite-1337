@@ -21,6 +21,26 @@ export type FeedbackEntry = { id: number; login: string | null; kind: FeedbackKi
 export const isFeedbackKind = (value: unknown): value is FeedbackKind => FEEDBACK_KINDS.includes(value as FeedbackKind);
 
 
+let ready: Promise<unknown> | undefined;
+/** Created on first use (see neon/feedback.sql), so a fresh database such as the Docker one accepts reports right away. */
+function ensureTable() {
+  ready ??= (async () => {
+    await sql()`
+      create table if not exists feedback (
+        id bigint generated always as identity primary key,
+        user_id bigint not null check (user_id > 0),
+        login text,
+        kind text not null check (kind in ('bug', 'idea', 'other')),
+        message text not null check (char_length(message) between 3 and 2000),
+        page text not null default '',
+        screen text not null default '',
+        created_at timestamptz not null default now()
+      )`;
+    await sql()`create index if not exists feedback_user_recent on feedback (user_id, created_at desc)`;
+  })().catch((error) => { ready = undefined; throw error; });
+  return ready;
+}
+
 /** Stores one report; at most HOURLY_LIMIT per student per hour, enforced in the same statement as the insert. */
 export async function saveFeedback(userId: number, login: string, input: unknown): Promise<FeedbackResult> {
   const parsed = feedbackSchema.safeParse(input);
@@ -28,6 +48,7 @@ export async function saveFeedback(userId: number, login: string, input: unknown
   if (!process.env.DATABASE_URL) return 'unavailable';
   const { kind, message, page, screen, reply } = parsed.data;
   try {
+    await ensureTable();
     const rows = await sql()`
       insert into feedback (user_id, login, kind, message, page, screen)
       select ${userId}, ${reply ? login : null}, ${kind}, ${message}, ${page}, ${screen}
@@ -53,6 +74,7 @@ export function isFeedbackAdmin(login: string | null | undefined) {
 export async function listFeedback(limit = 500): Promise<FeedbackEntry[] | null> {
   if (!process.env.DATABASE_URL) return null;
   try {
+    await ensureTable();
     const rows = await sql()`
       select id, login, kind, message, page, screen, created_at from feedback
       order by created_at desc limit ${limit}`;
