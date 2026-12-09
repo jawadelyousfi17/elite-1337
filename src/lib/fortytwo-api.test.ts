@@ -17,20 +17,6 @@ function clientFor(total: number, missingPage = false) {
   return { api: new FortyTwoClient(new RequestPacer(0, 1180), fetcher), requested };
 }
 describe('42 API pagination and limits', () => {
-  it('rejects incomplete active campus location pages', async () => {
-    process.env.FORTYTWO_CLIENT_ID = 'fixture-id'; process.env.FORTYTWO_CLIENT_SECRET = 'fixture-secret';
-    const fetcher = (async (input: RequestInfo | URL) => {
-      const url = new URL(input.toString());
-      if (url.pathname === '/oauth/token') return new Response(JSON.stringify({ access_token: 'fixture-token', expires_in: 3600 }));
-      const page = Number(url.searchParams.get('page[number]'));
-      const count = page === 1 ? 100 : 0;
-      return new Response(JSON.stringify(Array.from({ length: count }, (_, i) => ({
-        id: i + 1, campus_id: 16, host: `e1r1p${i + 1}`, begin_at: '2026-10-19T17:00:00Z', end_at: null, user: { id: i + 1 },
-      }))), { headers: { 'x-total': '101' } });
-    }) as typeof fetch;
-    const api = new FortyTwoClient(new RequestPacer(0, 1180), fetcher);
-    await expect(api.campusActiveLocations(16)).rejects.toBeInstanceOf(IncompletePopulationError);
-  });
   it('verifies complete Piscine pages before showing candidates', async () => {
     process.env.FORTYTWO_CLIENT_ID = 'fixture-id'; process.env.FORTYTWO_CLIENT_SECRET = 'fixture-secret';
     const fetcher = (async (input: RequestInfo | URL) => {

@@ -15,14 +15,6 @@ export const cursusUserSchema = z.object({
   begin_at: z.string().nullish(), end_at: z.string().nullish(), blackholed_at: z.string().nullish(),
   grade: z.string().nullish(), user: summarySchema,
 });
-export const campusLocationSchema = z.object({
-  id: z.number().int(), campus_id: z.number().int(), host: z.string().nullish(),
-  begin_at: z.string().nullish(), end_at: z.string().nullish(),
-  user: z.object({
-    id: z.number().int(), login: z.string().min(1).optional(), displayname: z.string().nullish(),
-    image: z.unknown().transform(intraPhotoPath).optional(),
-  }).nullish(),
-});
 export const projectUserSchema = z.object({
   id: z.number().int(), status: z.string(), updated_at: z.string(), created_at: z.string().nullish(),
   cursus_ids: z.array(z.number().int()).default([]), occurrence: z.number().int().nullish(),
@@ -44,7 +36,6 @@ export type ApiCampus = z.infer<typeof campusSchema>;
 export type ApiCursusUser = z.infer<typeof cursusUserSchema>;
 export type ApiMe = z.infer<typeof meSchema>;
 export type ApiUserSummary = z.infer<typeof summarySchema>;
-export type ApiCampusLocation = z.infer<typeof campusLocationSchema>;
 
 const API = 'https://api.intra.42.fr';
 const PAGE_SIZE = 100;
@@ -201,36 +192,10 @@ export class FortyTwoClient {
     return results.flat();
   }
   async campus(id: number) { return (await this.request(`campus/${id}`, campusSchema)).data; }
-  async campusActiveLocations(campusId: number): Promise<ApiCampusLocation[]> {
-    const path = `campus/${campusId}/locations`;
-    const base = { 'filter[active]': 'true', sort: 'id', 'page[size]': String(PAGE_SIZE) };
-    const first = await this.request(path, z.array(campusLocationSchema), { ...base, 'page[number]': '1' });
-    if (first.total === null) throw new IncompletePopulationError('Active campus locations omitted their total count');
-    const pages = Math.ceil(first.total / PAGE_SIZE);
-    if (pages > 20) throw new IncompletePopulationError('Active campus locations exceed the bounded request budget');
-    const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => this.request(path, z.array(campusLocationSchema), { ...base, 'page[number]': String(i + 2) })));
-    if (rest.some((page) => page.total !== first.total)) throw new IncompletePopulationError('Active campus locations changed during pagination');
-    const all = [first.data, ...rest.map((page) => page.data)].flat();
-    if (all.length !== first.total || new Set(all.map((item) => item.id)).size !== first.total) throw new IncompletePopulationError('Active campus locations are incomplete');
-    if (all.some((item) => item.campus_id !== campusId)) throw new IncompletePopulationError('Active campus locations include another campus');
-    return all;
-  }
   /** The student's latest session (end, or start if still open), or null when they never logged in. One request. */
   async userLastSession(userId: number): Promise<string | null> {
     const { data } = await this.request(`users/${userId}/locations`, z.array(z.object({ begin_at: z.string().nullish(), end_at: z.string().nullish() })), { sort: '-begin_at', 'page[size]': '1' });
     return data[0]?.end_at ?? data[0]?.begin_at ?? null;
-  }
-  async campusObservedHosts(campusId: number): Promise<string[]> {
-    // A bounded recent-use sample discovers the campus shape without walking its full location history.
-    const path = `campus/${campusId}/locations`;
-    const base = { sort: '-begin_at', 'page[size]': String(PAGE_SIZE) };
-    const first = await this.request(path, z.array(campusLocationSchema), { ...base, 'page[number]': '1' });
-    if (first.total === null) throw new IncompletePopulationError('Recent campus locations omitted their total count');
-    const pages = Math.min(5, Math.ceil(first.total / PAGE_SIZE));
-    const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, index) => this.request(path, z.array(campusLocationSchema), { ...base, 'page[number]': String(index + 2) })));
-    const rows = [first.data, ...rest.map((page) => page.data)].flat();
-    if (rows.some((item) => item.campus_id !== campusId)) throw new IncompletePopulationError('Recent campus locations include another campus');
-    return rows.map((item) => item.host).filter((host): host is string => !!host);
   }
   async usersByPiscine(campusId: number, year: string, month?: string): Promise<ApiUserSummary[]> {
     const base = { 'filter[primary_campus_id]': String(campusId), 'filter[pool_year]': year, ...(month ? { 'filter[pool_month]': month } : {}), sort: 'id', 'page[size]': String(PAGE_SIZE) };

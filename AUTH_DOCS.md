@@ -58,7 +58,7 @@ Step by step:
 
 ## Protecting pages and APIs
 
-**Pages.** Everything under `src/app/(app)/` (`/leaderboard`, `/piscines`, `/clusters`, `/me`, `/students/[login]`) is wrapped by `src/app/(app)/layout.tsx`. That layout calls `requireStudent()` from `src/lib/guard.ts`:
+**Pages.** Everything under `src/app/(app)/` (`/leaderboard`, `/piscines`, `/me`, `/students/[login]`) is wrapped by `src/app/(app)/layout.tsx`. That layout calls `requireStudent()` from `src/lib/guard.ts`:
 
 ```ts
 const session = await auth();
@@ -71,7 +71,6 @@ Pages also call `requireStudent()` themselves to get the user.
 
 | Route | Check |
 |---|---|
-| `/api/clusters` | Session required (401). The user must also have a verified 1337 campus membership, looked up with the app token (403 if not, 503 if it can't be checked). |
 | `/api/photos/:userId` | Session required, plus a valid HMAC signature (`AUTH_SECRET`) over the user ID and CDN path. |
 
 **Signed-in is not the same as ranked.** Any 42 account can sign in. Appearing in the rankings is decided separately by the eligibility rules in `src/lib/classification.ts`. A signed-in staff member or alumnus can browse the site but won't be ranked, and `/me` says so.
