@@ -37,8 +37,8 @@ This replaces the older V2/V3 report, which described the first prototype (anoth
 - Optional coalition bonus (percentage on top of every gain).
 - Your level comes from your own journey data; the rank line streams in when the rankings are ready, so the page does not wait on them.
 
-### Piscines, clusters and offers
-- `/piscines`: Piscine Explorer by campus, year and month. `/clusters`: privacy-filtered cluster occupancy (no logins or user ids). `/offers`: student offers.
+### Piscines and offers
+- `/piscines`: Piscine Explorer by campus, year and month. `/offers`: student offers.
 
 ### Student pages
 - `/me` and `/students/<login>`: Common Core journey, rank, logtime (shown only to the student), project history.

@@ -16,7 +16,7 @@ export default function Privacy() {
         <p>To build the pages, our server reads public 42 Intra data through the 42 API: logins, names, campus, levels, profile photos, Common Core projects and attempts, evaluations, blackhole dates and workstation sessions.</p>
         <p>This data is cached on the server for between a few minutes and a few hours, then fetched again. It is not stored in a database.</p>
         <ul>
-          <li><strong>Visible to every signed-in 1337 student:</strong> the leaderboard, stats, corrections, each student&apos;s Common Core race, and the login and Intra avatar attached to a currently occupied cluster workstation—the same kind of information already visible on 42 Intra.</li>
+          <li><strong>Visible to every signed-in 1337 student:</strong> the leaderboard, stats, corrections and each student&apos;s Common Core race.</li>
           <li><strong>Visible only to you:</strong> your logtime stats on My race (hours, streaks, seats, schedule). Other students cannot open them.</li>
         </ul>
       </> },

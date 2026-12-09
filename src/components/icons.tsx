@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react';
 import {
   ArrowDown as PhArrowDown, ArrowLeft as PhArrowLeft, ArrowRight as PhArrowRight, ArrowUpRight as PhArrowUpRight, ArrowDownRight as PhArrowDownRight, ArrowsClockwise, CaretDown, CaretLeft, CaretRight, CaretUp,
-  ChartLineUp, Check as PhCheck, ClockCountdown, CornersOut, FileC, FileCpp, FilePy, FileTs, Desktop, FolderSimple, GridFour, Lock, MagnifyingGlass, MagnifyingGlassMinus, MagnifyingGlassPlus,
+  ChartLineUp, Check as PhCheck, ClockCountdown, CornersOut, FileC, FileCpp, FilePy, FileTs, FolderSimple, Lock, MagnifyingGlass,
   ArrowCounterClockwise, ArrowElbowDownLeft, Buildings, GithubLogo, InstagramLogo, LinkedinLogo, HourglassMedium, HourglassHigh, CalendarBlank, CalendarDots, FunnelSimple,
   ChartBar, CrownSimple, ArrowsDownUp, WhatsappLogo, CreditCard as PhCreditCard, Gift as PhGift, Cloud as PhCloud, Globe as PhGlobe, Briefcase as PhBriefcase, ShieldCheck as PhShieldCheck, Snowflake as PhSnowflake, Ghost as PhGhost, ShareNetwork, Copy as PhCopy, UploadSimple, LinkSimple, Palette as PhPalette, TextAa as PhTextAa, Image as PhImage, DiscordLogo, Envelope, Plus as PhPlus, PencilSimple, Trash as PhTrash, Calculator as PhCalculator, ArrowUp as PhArrowUp, Minus as PhMinus, Info as PhInfo, Sun as PhSun, Moon as PhMoon, Star as PhStar, Coffee as PhCoffee, Heart as PhHeart, GraduationCap, Heartbeat, TrendUp as PhTrendUp, TrendDown as PhTrendDown, Ranking as PhRanking,
-  ChatTeardropText, Megaphone as PhMegaphone, Users as PhUsers, Bug as PhBug, MapPin as PhMapPin, MapTrifold, SpeakerHigh, SpeakerSlash, Question, SignOut, SlidersHorizontal as PhSliders, Trophy as PhTrophy, User, Wallet as PhWallet, Waves as PhWaves, X as PhX,
+  ChatTeardropText, Megaphone as PhMegaphone, Users as PhUsers, Bug as PhBug, MapTrifold, SpeakerHigh, SpeakerSlash, SignOut, SlidersHorizontal as PhSliders, Trophy as PhTrophy, User, Wallet as PhWallet, Waves as PhWaves, X as PhX,
 } from '@phosphor-icons/react/dist/ssr';
 import type { IconProps as PhIconProps } from '@phosphor-icons/react';
 
@@ -28,15 +28,11 @@ export const ChevronDown = icon(CaretDown, 'bold');
 export const ChevronLeft = icon(CaretLeft, 'bold');
 export const ChevronRight = icon(CaretRight, 'bold');
 export const ChevronUp = icon(CaretUp, 'bold');
-export const CircleHelp = icon(Question);
 export const Clock3 = icon(ClockCountdown);
 export const FolderKanban = icon(FolderSimple);
-export const LayoutGrid = icon(GridFour);
 export const LockKeyhole = icon(Lock);
 export const LogOut = icon(SignOut);
-export const MapPin = icon(PhMapPin);
 export const MapPinned = icon(MapTrifold);
-export const Monitor = icon(Desktop);
 export const RefreshCw = icon(ArrowsClockwise);
 export const Search = icon(MagnifyingGlass);
 export const SlidersHorizontal = icon(PhSliders);
@@ -50,8 +46,6 @@ export const FileLangC = icon(FileC);
 export const FileLangCpp = icon(FileCpp);
 export const FileLangPy = icon(FilePy);
 export const FileLangTs = icon(FileTs);
-export const ZoomIn = icon(MagnifyingGlassPlus);
-export const ZoomOut = icon(MagnifyingGlassMinus);
 export const Campus = icon(Buildings);
 export const Cohort = icon(CalendarDots);
 export const Calendar = icon(CalendarBlank);
