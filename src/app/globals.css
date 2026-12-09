@@ -1699,6 +1699,21 @@ html[data-tw-light]:not(:has(.landing)) .ac-toggle[data-on]{color:#1d6b3a}
 .ac-request p{margin:5px 0 0;color:#9a9a9a;font-size:12px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
 html[data-tw-light]:not(:has(.landing)) .ac-request-badge{color:#b4232b}
 
+/* Custom badge assignment */
+.cb-form{align-items:flex-end}
+.cb-form label{display:grid;gap:5px;flex:1;min-width:0;padding:0}
+.cb-form input,.cb-form select{width:100%;height:40px;padding:0 12px;border:1px solid #ffffff14;border-radius:11px;background:#202020;color:#f2f2f2;font:inherit;font-size:14px;font-weight:400}
+.cb-appearance{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;flex:1;min-width:0}
+.cb-form input[type=color]{padding:4px 6px;cursor:pointer}
+.cb-form button{flex-shrink:0}
+.cb-form :is(input,select):focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+.cb .ac-table td:nth-child(2){min-width:104px}
+.cb .ac-table td:last-child{width:1%}
+html[data-tw-light]:not(:has(.landing)) .cb-form :is(input,select):focus-visible{outline-color:#1d6b3a}
+html[data-tw-light]:not(:has(.landing)) .cb .ac-notice.is-saved,html[data-tw-light]:not(:has(.landing)) .cb .ac-notice.is-removed{color:#1d6b3a}
+html[data-tw-light]:not(:has(.landing)) .cb .ac-notice.is-invalid,html[data-tw-light]:not(:has(.landing)) .cb .ac-notice.is-unavailable{color:#b4232b}
+@media(max-width:600px){.cb-form{align-items:stretch}.cb .ac-table td,.cb .ac-table th{padding-inline:12px}.cb .ac-table td:first-child{min-width:0}.cb .ac-table td:first-child small{white-space:normal}}
+
 /* Try hack me: desktop-only pill above Feedback (shares .fb-pill), its dialog, and the HACKER badge. */
 /* Stacked: at rest only two layers show, Feedback in front and one thin edge behind it (Try hack me, with Hide me hidden
    right behind that). Hovering any pill spreads all three upward. --fb is Feedback's bottom offset (higher when the dev
@@ -1744,6 +1759,12 @@ html[data-tw-light]:not(:has(.landing)) .ac-request-badge{color:#b4232b}
 .hk-contact:hover .hk-tip,.hk-contact:focus-visible .hk-tip{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.hk-contact,.hk-tip{transition:none}.hk-contact:hover{transform:none}}
 .hk-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#ff8a8f;color:#4c111a;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;vertical-align:middle;white-space:nowrap}
+.cb-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
+.cb-badge svg{flex-shrink:0}
+.race-head h1 .cb-badge{margin-inline-start:8px}
+.pl-row.has-custom-badges{height:auto;min-height:90px}
+.pl-row.has-custom-badges .pl-copy strong{flex-wrap:wrap;gap:4px 8px}
+@media(max-width:700px){.pl-row.has-custom-badges{min-height:82px}}
 .al-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#a9d4ff;color:#0d2740;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;vertical-align:middle;white-space:nowrap}
 .pl-row>.pl-ext,html[data-tw-surface]:not(:has(.landing)) .pl-row>.pl-ext,html[data-tw-light]:not(:has(.landing)) .pl-row>.pl-ext,html[data-tw-radius] .pl-row>.pl-ext{margin:0 0 0 auto;width:auto;height:auto;background:none!important;border:0;border-radius:0!important}
 .fz-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#bff3f0;color:#0b3a38;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;vertical-align:middle;white-space:nowrap}
@@ -1846,6 +1867,7 @@ h1 .hk-badge{margin-left:10px;font-size:12px;transform:translateY(-3px)}
 .fa-tab{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;color:#bdbdbd;font-size:13px;font-weight:500}
 .fa-tab:hover{color:#fff}
 .fa-tab.is-picked{background:#cafbd2;color:#173923}
+@media(max-width:700px){.fa-admin-tabs{flex-wrap:wrap;border-radius:18px}.fa-admin-tabs .fa-tab{white-space:nowrap}}
 .ex-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .ex-kpis>div{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:#161616;border:1px solid #ffffff0d}
 .ex-kpis span{color:var(--muted);font-size:12px}

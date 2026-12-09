@@ -2,10 +2,12 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { ArrowUpRight, X } from '@/components/icons';
 import { HackerBadge } from '@/components/hacker-badge';
+import { CustomBadge } from '@/components/custom-badge';
 import { KiwiNote } from '@/components/kiwi-guide';
 import { loadJourney, summarizeJourney, type Journey } from '@/lib/journey';
 import { circlesDone } from '@/lib/circles';
 import { loadPresence } from '@/lib/presence';
+import { customBadgesFor } from '@/lib/custom-badges';
 import { CorrectorCard } from '@/components/student-profile';
 import type { RankingDataset } from '@/lib/dataset';
 import { JourneyRace } from './journey-race';
@@ -48,11 +50,15 @@ async function Presence({ userId, from }: { userId: number; from: string }) {
 /** A student's race page body: header, "race against" picker, the race, and stats. */
 export async function RaceView({ subject, self, title, path, vs, dataset }: { subject: Subject; self: boolean; title: string; path: string; vs?: string; dataset: RankingDataset | null }) {
   const opponent = vs && dataset ? findStudent(dataset, vs) : null;
-  const [mine, theirs] = await Promise.all([loadJourney(subject.id, subject.fell), opponent && opponent.id !== subject.id ? loadJourney(opponent.id, opponent.fell) : null]);
+  const [mine, theirs, badges] = await Promise.all([
+    loadJourney(subject.id, subject.fell),
+    opponent && opponent.id !== subject.id ? loadJourney(opponent.id, opponent.fell) : null,
+    customBadgesFor([subject.login]),
+  ]);
   const intra = `https://profile.intra.42.fr/users/${encodeURIComponent(subject.login)}`;
 
   const head = <header className="race-head">
-    <div><h1>{title}{subject.hacker && <HackerBadge/>}</h1><p>{self ? 'Your Common Core, from day one to today. Every crash is a failed attempt.' : `${subject.login}'s Common Core. Every crash is a failed attempt.`}</p></div>
+    <div><h1>{title}{subject.hacker && <HackerBadge/>}{badges.get(subject.login.toLowerCase())?.map((badge) => <CustomBadge key={badge.label} badge={badge}/>)}</h1><p>{self ? 'Your Common Core, from day one to today. Every crash is a failed attempt.' : `${subject.login}'s Common Core. Every crash is a failed attempt.`}</p></div>
     <div className="race-head-actions">
       <RaceSearch path={path} initial={vs}/>
       {!self && <a className="race-intra" href={intra} target="_blank" rel="noopener noreferrer">Intra<ArrowUpRight size={14} weight="bold"/></a>}

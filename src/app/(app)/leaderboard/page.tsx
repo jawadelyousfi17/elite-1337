@@ -10,7 +10,7 @@ import { requireStudent } from '@/lib/guard';
 import { loadRankingDataset } from '@/lib/dataset';
 import { DatasetState } from '@/components/dataset-state';
 import { getStudentProfile } from '@/lib/student-overview';
-import { ALL, avatarsFor, frozenSeen, leaderboardHref as href, listPage, resolveFilters, rowData, type Filters } from '@/lib/leaderboard-view';
+import { ALL, frozenSeen, leaderboardHref as href, leaderboardRows, listPage, resolveFilters, type Filters } from '@/lib/leaderboard-view';
 import { cn } from '@/lib/utils';
 import { timeAgo } from '@/lib/time';
 
@@ -30,8 +30,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: Prom
   filters.page = 1;
   const view = listPage(dataset, filters, own?.id, await frozenSeen(dataset, filters));
   const { blackholedMode, alumniMode, frozenMode, total, pages } = view;
-  const avatars = await avatarsFor(blackholedMode ? view.lostRows : view.listed);
-  const rows = rowData(dataset, view, avatars, user.id);
+  const rows = await leaderboardRows(dataset, view, user.id);
   const query = new URL(href({ ...filters, page: 1 }), 'http://local').searchParams.toString();
 
   const scopes = [

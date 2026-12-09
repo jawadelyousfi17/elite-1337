@@ -51,4 +51,18 @@ describe('split promo filters', () => {
       { id: 2, rank: 1, year: '2019-10', lastSeen: seen.get(2) },
     ]);
   });
+
+  it('shows custom badges in combined rankings while keeping them off anonymous rows', () => {
+    const data = { ...dataset, students: dataset.students.map((person) => person.id === 2 ? { ...person, anonymous: true } : person) };
+    const view = listPage(data, { bh: 'all', page: 1 });
+    const badges = new Map([
+      ['s1', [{ label: 'Mentor', icon: 'star' as const, color: '#cafbd2' }]],
+      ['s2', [{ label: 'Private award', icon: 'heart' as const, color: '#ff8a8f' }]],
+      ['s3', [{ label: 'Community Helper', icon: 'trophy' as const, color: '#ffd6bf' }]],
+    ]);
+    const rows = rowData(data, view, {}, '1', badges);
+    expect(rows.find((row) => row.id === 1)?.badges).toEqual(badges.get('s1'));
+    expect(rows.find((row) => row.id === 2)).not.toHaveProperty('badges');
+    expect(rows.find((row) => row.id === 3)?.badges).toEqual(badges.get('s3'));
+  });
 });
