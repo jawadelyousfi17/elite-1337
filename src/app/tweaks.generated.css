@@ -386,6 +386,7 @@ html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i::after{backgroun
 html[data-tw-surface]:not(:has(.landing)) .ac-remove{background:#ff8a8f12!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-remove:hover{background:#ff8a8f22!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-request-badge{background:#ff8a8f1a!important}
+html[data-tw-surface]:not(:has(.landing)) .cb-form input,html[data-tw-surface]:not(:has(.landing)) .cb-form select{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .hm-icon{background:#edc5f9!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-icon{background:#ff8a8f!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-contact.is-discord{background:#5865f2!important}
@@ -871,9 +872,11 @@ html[data-tw-radius] .ac-toggle i{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ac-toggle i::after{border-radius:50%!important}
 html[data-tw-radius] .ac-remove{border-radius:calc(9px * var(--tw-r))!important}
 html[data-tw-radius] .ac-request-badge{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .cb-form input,html[data-tw-radius] .cb-form select{border-radius:calc(11px * var(--tw-r))!important}
 html[data-tw-radius] .hk-contact{border-radius:50%!important}
 html[data-tw-radius] .hk-tip{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .hk-badge{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .cb-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .al-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .pl-row>.pl-ext,html[data-tw-radius] [data-tw-radius] .pl-row>.pl-ext{border-radius:0!important}
 html[data-tw-radius] .fz-badge{border-radius:var(--tw-pill,999px)!important}
@@ -884,6 +887,7 @@ html[data-tw-radius] .pl-more-dots i{border-radius:50%!important}
 html[data-tw-radius] .pl-more-retry{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tabs{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tab{border-radius:var(--tw-pill,999px)!important}
+@media (max-width:700px){html[data-tw-radius] .fa-admin-tabs{border-radius:calc(18px * var(--tw-r))!important}}
 html[data-tw-radius] .ex-kpis>div{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-group{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-bar{border-radius:var(--tw-pill,999px)!important}
@@ -1402,6 +1406,7 @@ html[data-tw-light]:not(:has(.landing)) .ac-toggle{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-toggle i{background:#d6d6d2!important}
 html[data-tw-light]:not(:has(.landing)) .ac-request time{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-request p{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .cb-form input,html[data-tw-light]:not(:has(.landing)) .cb-form select{background:#ecece9!important;color:#141414!important;border:1px solid #00000014!important}
 html[data-tw-light]:not(:has(.landing)) .hk-rules{color:#3d3d3d!important}
 html[data-tw-light]:not(:has(.landing)) .hk-tip{background:#141414!important;color:#fff!important}
 html[data-tw-light]:not(:has(.landing)) .gh-tip{background:#141414!important;color:#fff!important}
