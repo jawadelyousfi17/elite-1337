@@ -3,6 +3,8 @@ import { auth, signIn } from '@/auth';
 import { AccessPlatformButton } from '@/components/access-platform-button';
 import { SiteCredits } from '@/components/site-credits';
 import { EventBanner } from '@/components/event-banner';
+import { WrappedLandingPill } from '@/components/wrapped-badge';
+import { wrappedSeason, wrappedYear } from '@/lib/wrapped';
 import { LegalLinks } from '@/components/legal-page';
 import { REPO_URL } from '@/lib/github';
 import { siteDescription, siteName, siteUrl } from '@/lib/site';
@@ -19,7 +21,7 @@ export const metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   return <main className="landing">
-    <div className="landing-top-bar"><EventBanner/></div>
+    <div className="landing-top-bar">{wrappedSeason() && <div className="landing-events"><WrappedLandingPill year={wrappedYear()}/></div>}<EventBanner/></div>
 
     <section className="landing-hero" aria-labelledby="landing-title">
       <img className="landing-emblem" src="/assets/horse-emblem-flat.webp" alt="Elite 1337" width={309} height={480}/>

@@ -39,3 +39,40 @@ export async function loadCorrectorProfile(userId: number): Promise<{ status: 'r
     return { status: 'unavailable' };
   }
 }
+
+const YEAR_PAGES = 5;
+/** Evaluations a student filled as corrector in one year: one request per 100, at most 500, refreshed every 6 hours. */
+const cachedYear = singleFlight(unstable_cache(async (userId: number, year: number) => {
+  const path = `users/${userId}/scale_teams/as_corrector`;
+  const base = { 'range[filled_at]': `${year}-01-01T00:00:00.000Z,${year + 1}-01-01T00:00:00.000Z`, sort: 'id', 'page[size]': '100' };
+  const first = await fortyTwoApi.request(path, z.array(rowSchema), { ...base, 'page[number]': '1' });
+  const pages = Math.min(YEAR_PAGES, Math.ceil((first.total ?? first.data.length) / 100));
+  const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fortyTwoApi.request(path, z.array(rowSchema), { ...base, 'page[number]': String(i + 2) })));
+  return summarizeCorrections([first.data, ...rest.map((page) => page.data)].flat());
+}, ['1337-corrector-year-v1'], { revalidate: 21_600 }));
+
+/** The student's own year as corrector (evaluations, projects returned, rating), or null when 42 is busy, so Wrapped renders without it. */
+export async function loadCorrectorYear(userId: number, year: number): Promise<CorrectorProfile | null> {
+  try { return await cachedYear(userId, year); }
+  catch (error) {
+    if (!(error instanceof RateBudgetError)) console.error('42 corrector year failed:', error instanceof Error ? error.name : 'unknown');
+    return null;
+  }
+}
+
+/** How many times the student's own work was evaluated in one year: one request that only reads the total, refreshed every 6 hours. */
+const cachedDefenses = singleFlight(unstable_cache(async (userId: number, year: number) => {
+  const { data, total } = await fortyTwoApi.request(`users/${userId}/scale_teams/as_corrected`, z.array(scaleTeamSchema), {
+    'range[filled_at]': `${year}-01-01T00:00:00.000Z,${year + 1}-01-01T00:00:00.000Z`, 'page[size]': '1',
+  });
+  return total ?? data.length;
+}, ['1337-defenses-year-v1'], { revalidate: 21_600 }));
+
+/** The student's own defenses that year, or null when 42 is busy, so Wrapped renders without it. */
+export async function loadDefensesYear(userId: number, year: number): Promise<number | null> {
+  try { return await cachedDefenses(userId, year); }
+  catch (error) {
+    if (!(error instanceof RateBudgetError)) console.error('42 defenses failed:', error instanceof Error ? error.name : 'unknown');
+    return null;
+  }
+}

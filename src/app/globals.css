@@ -2474,3 +2474,44 @@ html:not([data-tw-light]):not(:has(.landing)) .pp-summary>div.is-not-accepted{ba
 .ap-note{width:100%;min-height:38px;padding:9px 13px;border:0;border-radius:14px;background:#141414;color:var(--text);font:inherit;font-size:13px;line-height:20px;resize:vertical;field-sizing:content}
 @media(max-width:700px){.ap-bar{flex-wrap:wrap}.ap-search{flex-basis:100%}.ap-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ap-import,.ap-status button,.ap-role-pick button,.ap-wa{transition:none}}
+
+/* Wrapped: full-screen stories drawn on a canvas, so the downloaded image matches the page; always dark, like the landing */
+.wr-page{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 40%,#1a1a24 0%,#000 70%);overflow:hidden}
+.wr-empty{padding:16px}
+.wr{display:grid;place-items:center;width:100%;height:100%}
+.wr-frame{position:relative;height:min(calc(100svh - 32px),calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#050505;box-shadow:0 30px 120px -30px #9b6cff55;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wr-frame:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.wr-canvas{display:block;width:100%;height:100%;transition:opacity .25s}
+.wr-canvas.is-loading{opacity:0}
+.wr-bars{position:absolute;inset:10px 12px auto;z-index:2;display:flex;gap:4px;pointer-events:none}
+.wr-bars span{flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden}
+.wr-bars span.is-done{background:rgba(255,255,255,.95)}
+.wr-bars i{display:block;height:100%;width:0;background:rgba(255,255,255,.95);animation:wr-fill 6s linear forwards}
+.wr-bars i.is-paused{animation-play-state:paused}
+@keyframes wr-fill{to{width:100%}}
+.wr-top{position:absolute;top:calc(3.6% + 10px);right:10px;z-index:2;display:flex;gap:6px}
+.wr-icon{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#f9f9f9;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .18s}
+.wr-icon:hover{background:rgba(0,0,0,.55)}
+.wr-icon:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wr-share{position:absolute;left:50%;bottom:3.5%;z-index:2;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:999px;background:#f9f9f9;color:#0b0f0c;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;transform:translateX(-50%);box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .18s}
+.wr-share:hover:not(:disabled){transform:translateX(-50%) scale(1.04)}
+.wr-share:disabled{opacity:.6;cursor:default}
+.wr-share:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.wr-note{position:absolute;left:50%;bottom:calc(3.5% + 54px);z-index:2;margin:0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#f9f9f9;font-size:13px;white-space:nowrap;transform:translateX(-50%)}
+.wr-note:empty{display:none}
+@media(max-width:760px){.wr-frame{width:100vw;height:100svh;aspect-ratio:auto;border-radius:0;box-shadow:none}.wr-canvas{object-fit:cover}.wr-share{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 8px)}.wr-note{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px)}}
+@media(prefers-reduced-motion:reduce){.wr-canvas,.wr-icon,.wr-share{transition:none}.wr-bars i{animation:none;width:100%}}
+
+/* Wrapped badges: the landing pill reuses the promo pill; the navbar one carries the same running ring */
+.wb-land{border:0;font:inherit;cursor:pointer}
+.wb-logo{background:linear-gradient(135deg,#cafbd2,#bfe3ff 45%,#edc5f9);color:#0b0f0c}
+.wb-nav{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;min-width:48px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#cafbd2,#bfe3ff 50%,#edc5f9);color:#0b0f0c;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:0 0 24px #bfe3ff33;transition:filter .18s,box-shadow .18s}
+.wb-nav:hover{filter:brightness(1.05);box-shadow:0 0 30px #edc5f955}
+.wb-nav:focus-visible{outline:3px solid #cafbd2;outline-offset:3px}
+.wb-nav svg{color:#0b0f0c}
+.wb-nav::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--gh-angle),#ffffff33 0,#ffffff 12%,#ffffff33 28%,#ffffff33 60%,#9b6cff 72%,#ffffff33 85%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:gh-spin 4s linear infinite}
+@media(max-width:1279px){.wb-nav{width:48px;padding:0}.wb-nav span{display:none}}
+@media(max-width:1023px){.wb-nav{width:46px;height:46px;min-width:46px}}
+@media(prefers-reduced-motion:reduce){.wb-nav::before{animation:none}.wb-nav{transition:none}}
+/* The navbar GitHub button is hidden for now; the landing one stays */
+.nav-tools .gh-stars.is-nav{display:none}

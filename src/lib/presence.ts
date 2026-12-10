@@ -157,20 +157,25 @@ export function computeNeighbors(mine: Session[], theirs: SeatSession[], selfId:
 
 const seatSchema = z.object({ host: z.string(), begin_at: z.string(), end_at: z.string().nullish(), user: z.object({ id: z.number(), login: z.string(), image: z.unknown().optional() }) });
 
+/** At most 300 sessions per seat: plenty for the last 90 days, and it keeps a cold lookup to a few requests. */
+const SEAT_PAGES = 3;
 const fetchSeat = singleFlight(unstable_cache(async (campus: number, host: string, from: string): Promise<SeatSession[]> => {
   const path = `campus/${campus}/locations`, base = { 'filter[host]': host, 'range[begin_at]': `${from},${new Date(Date.now() + 86_400_000).toISOString()}`, sort: '-begin_at', 'page[size]': '100' };
   const first = await fortyTwoApi.request(path, z.array(seatSchema), { ...base, 'page[number]': '1' });
-  const pages = Math.min(8, Math.ceil((first.total ?? first.data.length) / 100));
+  const pages = Math.min(SEAT_PAGES, Math.ceil((first.total ?? first.data.length) / 100));
   const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fortyTwoApi.request(path, z.array(seatSchema), { ...base, 'page[number]': String(i + 2) })));
   return [first.data, ...rest.map((page) => page.data)].flat().map((row) => ({ host: row.host, begin: row.begin_at, end: row.end_at ?? null, userId: row.user.id, login: row.user.login, photo: intraPhotoPath(row.user.image) }));
-}, ['1337-seat-v1'], { revalidate: 21_600 }));
+}, ['1337-seat-v2'], { revalidate: 21_600 }));
 
-/** Your most frequent seat neighbors over the last year, from the seats beside your top three seats. */
+/**
+ * Your most frequent seat neighbors over the last 90 days (the sessions window), from the two seats beside your most used
+ * seat: at most 2 x SEAT_PAGES requests cold, cached for 6 hours. Photos come back through the signed proxy.
+ */
 export async function loadNeighbors(userId: number, from: string): Promise<{ status: 'ready'; neighbors: Neighbor[] } | { status: 'rate-limited' | 'unavailable' }> {
   try {
-    const since = new Date(Math.max(Date.parse(from), dayStart(Date.now() - 365 * 86_400_000))).toISOString();
-    const mine = (await fetchSessions(userId, recentFrom(from))).filter((session) => Date.parse(session.begin) >= Date.parse(since));
-    const top = computePresence(mine, since).seats.slice(0, 3).map((seat) => seat.host);
+    const since = recentFrom(from);
+    const mine = await fetchSessions(userId, since);
+    const top = computePresence(mine, since).seats.slice(0, 1).map((seat) => seat.host);
     const campus = mine.find((session) => session.campus)?.campus;
     if (!campus || !top.length) return { status: 'ready', neighbors: [] };
     const hosts = [...new Set(top.flatMap(neighborSeats))];

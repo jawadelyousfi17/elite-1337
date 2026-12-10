@@ -7,10 +7,12 @@ import { fortyTwoApi, IncompletePopulationError, RateBudgetError } from './forty
 const DAY = 86_400_000;
 
 export type Attempt = { at: string; passed: boolean; mark: number | null };
-export type Stop = { project: string; slug: string; exam: boolean; attempts: Attempt[]; passed: boolean; pending: boolean; at: string; gapDays: number };
+export type Mate = { id: number; login: string };
+/** `mates` is the team that passed the hurdle (the student included); empty while it is not passed. */
+export type Stop = { project: string; slug: string; exam: boolean; attempts: Attempt[]; passed: boolean; pending: boolean; at: string; gapDays: number; mates?: Mate[] };
 export type Journey = { start: string; stops: Stop[]; fell: string | null; now: string };
 
-const teamSchema = z.object({ id: z.number().int(), status: z.string().nullish(), 'validated?': z.boolean().nullish(), final_mark: z.number().nullish(), closed_at: z.string().nullish() });
+const teamSchema = z.object({ id: z.number().int(), status: z.string().nullish(), 'validated?': z.boolean().nullish(), final_mark: z.number().nullish(), closed_at: z.string().nullish(), users: z.array(z.object({ id: z.number().int(), login: z.string() })).default([]) });
 const recordSchema = z.object({
   id: z.number().int(), status: z.string(), 'validated?': z.boolean().nullish(), final_mark: z.number().nullish(),
   marked_at: z.string().nullish(), created_at: z.string().nullish(), updated_at: z.string().nullish(), cursus_ids: z.array(z.number().int()).default([]),
@@ -39,7 +41,10 @@ export function buildJourney(records: JourneyRecord[], start: string, fell: stri
     const firstPass = attempts.findIndex((attempt) => attempt.passed);
     const kept = firstPass >= 0 ? attempts.slice(0, firstPass + 1) : attempts;
     const at = kept.at(-1)?.at ?? record.updated_at ?? record.created_at ?? now;
-    stops.push({ project: record.project.name, slug: record.project.slug, exam: record.project.slug.startsWith('exam-rank'), attempts: kept, passed: firstPass >= 0, pending: pending && firstPass < 0, at });
+    // Attempts follow the finished teams in order, so the team behind the first pass sits at the same place.
+    const team = firstPass >= 0 && finished.length ? finished[Math.min(firstPass, finished.length - 1)] : null;
+    const mates = team ? team.users.map((user) => ({ id: user.id, login: user.login })) : [];
+    stops.push({ project: record.project.name, slug: record.project.slug, exam: record.project.slug.startsWith('exam-rank'), attempts: kept, passed: firstPass >= 0, pending: pending && firstPass < 0, at, mates });
   }
   // Finished hurdles in time order; work still in progress waits at the end of the track.
   stops.sort((a, b) => Number(a.pending) - Number(b.pending) || Date.parse(a.at) - Date.parse(b.at));
@@ -88,7 +93,7 @@ const fetchRecords = singleFlight(unstable_cache(async (userId: number) => {
   const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fortyTwoApi.request(path, z.array(recordSchema), { ...base, 'page[number]': String(i + 2) })));
   const enrollment = cursus.data.find((entry) => entry.cursus_id === curriculum);
   return { records: [first.data, ...rest.map((page) => page.data)].flat(), start: enrollment?.begin_at ?? null, fell: fellFrom(enrollment) };
-}, ['1337-journey-v2'], { revalidate: 3600 }));
+}, ['1337-journey-v3'], { revalidate: 3600 }));
 
 /**
  * The student's Common Core race; `fell` is the blackhole date when their enrollment has ended. Leave it out to

@@ -6,7 +6,8 @@ import postcss from 'postcss';
 
 const source = ['../src/app/globals.css'].map((file) => fs.readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
 const surface = { '#000': 'bg', '#141414': 'card', '#161616': 'card', '#0f0f0f': 'card', '#202020': 'raise', '#2b2b2b': 'hover' };
-const isChart = (selector) => /\.sc-|st-career|st-validated-top|landing|credit/.test(selector);
+// Charts, the landing page, the Wrapped stories and the holographic Wrapped badge keep their own colours in every theme.
+const isChart = (selector) => /\.sc-|st-career|st-validated-top|landing|credit|\.wr-|\.wb-/.test(selector);
 const out = { surface: [], accent: [], radius: [], light: [] };
 
 // Light theme helpers: neutral grays only; colored text and pastel tiles keep their own ink.
@@ -60,6 +61,8 @@ const mutedPattern = new RegExp(Object.keys(MUTED).join('|'), 'gi');
 const dark = [];
 postcss.parse(source).walkRules((rule) => {
   if (rule.parent?.type === 'atrule' && rule.parent.name === 'keyframes') return;
+  // The Wrapped badge is a holographic pastel on purpose, so its colours stay bright.
+  if (rule.selectors.every((selector) => /\.wb-/.test(selector))) return;
   const media = rule.parent?.type === 'atrule' && rule.parent.name === 'media' ? rule.parent.params : null;
   const decls = [];
   rule.walkDecls((decl) => { if (mutedPattern.test(decl.value)) decls.push(`${decl.prop}:${decl.value.replace(mutedPattern, (hex) => MUTED[hex.toLowerCase()])}!important`); mutedPattern.lastIndex = 0; });

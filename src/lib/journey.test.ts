@@ -3,7 +3,7 @@ import { buildJourney, summarizeJourney, type JourneyRecord, fellFrom } from './
 
 const day = (n: number) => new Date(Date.parse('2024-10-21T00:00:00Z') + n * 86_400_000).toISOString();
 let id = 1;
-const team = (closed: number, ok: boolean, mark = ok ? 100 : 0) => ({ id: id++, status: 'finished', 'validated?': ok, final_mark: mark, closed_at: day(closed) });
+const team = (closed: number, ok: boolean, mark = ok ? 100 : 0, users: { id: number; login: string }[] = []) => ({ id: id++, status: 'finished', 'validated?': ok, final_mark: mark, closed_at: day(closed), users });
 const record = (name: string, teams: ReturnType<typeof team>[], extra: Partial<JourneyRecord> = {}): JourneyRecord => {
   const last = teams.at(-1);
   return { id: id++, status: 'finished', 'validated?': last?.['validated?'] ?? null, final_mark: last?.final_mark ?? null, marked_at: last?.closed_at ?? null, created_at: day(0), updated_at: day(0), cursus_ids: [21],
@@ -24,6 +24,10 @@ describe('buildJourney', () => {
   it('keeps Common Core projects in finishing order, with work in progress last', () => {
     expect(journey.stops.map((stop) => stop.project)).toEqual(['Libft', 'get_next_line', 'Exam Rank 02', 'CPP Module 08']);
     expect(journey.stops.at(-1)).toMatchObject({ pending: true, passed: false });
+  });
+  it('keeps the team that passed, not the ones that failed', () => {
+    const passed = buildJourney([record('push_swap', [team(10, false, 0, [{ id: 1, login: 'me' }, { id: 2, login: 'old' }]), team(20, true, 100, [{ id: 1, login: 'me' }, { id: 3, login: 'mate' }])])], day(0), null, day(100));
+    expect(passed.stops[0].mates).toEqual([{ id: 1, login: 'me' }, { id: 3, login: 'mate' }]);
   });
   it('turns failed teams into crashes before the pass', () => {
     expect(journey.stops[0].attempts.map((attempt) => attempt.passed)).toEqual([false, false, true]);
