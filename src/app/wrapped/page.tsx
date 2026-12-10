@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Unbounded } from 'next/font/google';
+import localFont from 'next/font/local';
 import { KiwiNote } from '@/components/kiwi-guide';
 import { WrappedStory } from '@/components/wrapped-story';
 import { intraPhotoUrl } from '@/lib/avatars/intra-photo';
@@ -14,8 +14,11 @@ import { withTimeout } from '@/lib/timeout';
 import { buildWrapped, wrappedYear, type WrappedPerson } from '@/lib/wrapped';
 import type { RankingDataset } from '@/lib/dataset';
 
-/** A wide display face for the story numbers and headings, loaded on this page only. */
-const display = Unbounded({ subsets: ['latin'], weight: ['500', '700', '800'], display: 'swap' });
+/**
+ * A wide display face for the story numbers and headings, loaded on this page only. Bundled from npm (OFL) rather than
+ * next/font/google, so the build never depends on reaching Google Fonts.
+ */
+const display = localFont({ src: '../../../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2', weight: '200 900', display: 'swap' });
 
 export const metadata = { title: 'Wrapped', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
