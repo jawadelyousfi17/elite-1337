@@ -5,6 +5,8 @@ import { mergeByLevel, selectLeaderboard, type StudentRank } from './ranking';
 import { loadLastSeen } from './last-seen';
 import { matchesSearch } from './search';
 import { photoReferences } from './avatars/intra-photo';
+import { customBadgesFor } from './custom-badges';
+import type { CustomBadge } from './custom-badge-rules';
 import type { RankRowData } from '@/components/rank-row';
 
 /** Shared by the leaderboard page and its rows endpoint, so both read the same filters and pages. */
@@ -76,15 +78,26 @@ export function avatarsFor(people: { id: number; photo?: string | null }[]) {
   return photoReferences(real);
 }
 
-export function rowData(dataset: RankingDataset, view: ReturnType<typeof listPage>, avatars: Record<number, string>, userId: string): RankRowData[] {
+/** Keeps badge data on visible rows so anonymous students retain only their place. */
+export function rowData(dataset: RankingDataset, view: ReturnType<typeof listPage>, avatars: Record<number, string>, userId: string, badges?: ReadonlyMap<string, CustomBadge[]>): RankRowData[] {
   const campus = (ids: number[]) => ids.map((id) => campusName(dataset, id)).join(' · ');
-  const lostRow = (student: BlackholedStudent): RankRowData => ({ kind: 'lost', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null, hacker: !!student.hacker, blackholedAt: student.blackholedAt });
+  const lostRow = (student: BlackholedStudent): RankRowData => ({ kind: 'lost', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null, hacker: !!student.hacker, blackholedAt: student.blackholedAt, badges: badges?.get(student.login.toLowerCase()) });
   if (view.blackholedMode) return view.lostRows.map(lostRow);
   return view.listed.map((student) => !('rank' in student) ? lostRow(student) : student.anonymous ? {
     // Nothing but the place in the list leaves the server for an anonymous student.
     kind: 'ranked', id: student.id, login: 'Anonymous student', level: 0, year: null, campus: '', src: null, hacker: false, rank: student.rank, mine: false, alumni: false, frozen: false, anonymous: true,
   } as RankRowData : ({
     kind: 'ranked', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null,
-    hacker: !!student.hacker, rank: student.rank, mine: String(student.id) === userId, alumni: !!student.alumni, frozen: !!student.frozen, ...(student.frozen && view.seen?.get(student.id) ? { lastSeen: view.seen.get(student.id)! } : {}),
+    hacker: !!student.hacker, badges: badges?.get(student.login.toLowerCase()), rank: student.rank, mine: String(student.id) === userId, alumni: !!student.alumni, frozen: !!student.frozen, ...(student.frozen && view.seen?.get(student.id) ? { lastSeen: view.seen.get(student.id)! } : {}),
   } as RankRowData));
+}
+
+/** Gives initial and infinite-scroll rows the same photos and recognition. */
+export async function leaderboardRows(dataset: RankingDataset, view: ReturnType<typeof listPage>, userId: string) {
+  const people = view.blackholedMode ? view.lostRows : view.listed;
+  const [avatars, badges] = await Promise.all([
+    avatarsFor(people),
+    customBadgesFor(people.filter((person) => !person.anonymous).map((person) => person.login)),
+  ]);
+  return rowData(dataset, view, avatars, userId, badges);
 }

@@ -46,43 +46,6 @@ html[data-tw-surface]:not(:has(.landing)) .logtime-track>span{background:linear-
 html[data-tw-surface]:not(:has(.landing)) .outcome-badge{background:#212321!important}
 html[data-tw-surface]:not(:has(.landing)) .outcome-badge.accepted{background:#2a2e2a!important}
 html[data-tw-surface]:not(:has(.landing)) .loading-line{background:#212421!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intro-badge{background:#212420!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-field .input{background:#111210!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-empty-button.active{background:#aaf8b7!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-refresh-dot{background:#aaf8b7!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-refresh-dot.stale{background:#dda65b!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-icon-button{background:#1b1d1b!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-map-tabs button{background:#191b19!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-map-tabs button.active{background:var(--mint)!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-notice{background:#292516!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-notice.danger{background:#301c1b!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-legend i.occupied{background:#aaf8b7!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-legend i.available{background:#aaf8b7!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-legend i.unknown{background:#a6a9a6!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-topology{background:#171917!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-seat{background:#1c1e1c!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-seat:hover,html[data-tw-surface]:not(:has(.landing)) .cluster-seat:focus-visible{background:#292c28!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-seat.occupied{background:#272a26!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-seat.available{background:#232323!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-stats>div{background:#1a1c1a!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-search-results button{background:#1a1c1a!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-detail-close{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-occupant{background:#191b19!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-state-pill{background:#292b28!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-state-pill.occupied{background:#30342f!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-state-pill.available{background:#292d29!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-floor-shell{background:#121412!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-zoom button{background:#212421!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra .cluster-map-tabs button{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra .cluster-map-tabs button.active{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra-map .cluster-topology{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra-map .cluster-seat-line .cluster-seat{background:var(--panel)!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra-side{background:#171717!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra-totals button{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-intra-totals button strong{background:#ff8a8f12!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-live button{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-live button:hover{background:#ffffff05!important}
-html[data-tw-surface]:not(:has(.landing)) .cluster-live button b{background:#cafbd21a!important}
 html[data-tw-surface]:not(:has(.landing)) {background:var(--tw-bg)!important}
 html[data-tw-surface]:not(:has(.landing)) body{background:var(--tw-bg)!important}
 html[data-tw-surface]:not(:has(.landing)) ::selection{background:#edc6f7!important}
@@ -386,6 +349,7 @@ html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i::after{backgroun
 html[data-tw-surface]:not(:has(.landing)) .ac-remove{background:#ff8a8f12!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-remove:hover{background:#ff8a8f22!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-request-badge{background:#ff8a8f1a!important}
+html[data-tw-surface]:not(:has(.landing)) .cb-form input,html[data-tw-surface]:not(:has(.landing)) .cb-form select{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .hm-icon{background:#edc5f9!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-icon{background:#ff8a8f!important}
 html[data-tw-surface]:not(:has(.landing)) .hk-contact.is-discord{background:#5865f2!important}
@@ -644,28 +608,6 @@ html[data-tw-radius] .logtime-track{border-radius:var(--tw-pill,999px)!important
 html[data-tw-radius] .logtime-track>span{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .outcome-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .loading-line{border-radius:calc(9px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-intro-badge{border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .cluster-refresh-dot{border-radius:50%!important}
-html[data-tw-radius] .cluster-icon-button{border-radius:calc(9px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-count{border-radius:calc(9px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-map-tabs button{border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .cluster-notice{border-radius:calc(10px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-legend i{border-radius:50%!important}
-html[data-tw-radius] .cluster-topology{border-radius:calc(16px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-seat{border-radius:calc(9px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-seat.has-occupant .avatar{border-radius:calc(7px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-seat.has-occupant .avatar-fallback{border-radius:calc(7px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-stats>div{border-radius:calc(8px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-search-results button{border-radius:calc(8px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-occupant{border-radius:calc(12px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-state-pill{border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .cluster-floor-shell{border-radius:calc(12px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-zoom button{border-radius:calc(7px * var(--tw-r))!important}
-html[data-tw-radius] .cluster-intra .cluster-map-tabs button{border-radius:0!important}
-html[data-tw-radius] .cluster-intra-map .cluster-topology{border-radius:0!important}
-html[data-tw-radius] .cluster-intra-map .cluster-seat-line .cluster-seat{border-radius:2px!important}
-html[data-tw-radius] .cluster-intra-map .cluster-seat-line .cluster-seat.has-occupant .avatar,html[data-tw-radius] .cluster-intra-map .cluster-seat-line .cluster-seat.has-occupant .avatar-fallback{border-radius:1px!important}
-@media (max-width:1050px){html[data-tw-radius] .cluster-intra-totals button{border-radius:calc(12px * var(--tw-r))!important}}
 html[data-tw-radius] ::-webkit-scrollbar-thumb{border-radius:calc(9px * var(--tw-r))!important}
 html[data-tw-radius] .panel{border-radius:calc(23px * var(--tw-r))!important}
 html[data-tw-radius] .btn{border-radius:calc(22px * var(--tw-r))!important}
@@ -871,9 +813,11 @@ html[data-tw-radius] .ac-toggle i{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ac-toggle i::after{border-radius:50%!important}
 html[data-tw-radius] .ac-remove{border-radius:calc(9px * var(--tw-r))!important}
 html[data-tw-radius] .ac-request-badge{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .cb-form input,html[data-tw-radius] .cb-form select{border-radius:calc(11px * var(--tw-r))!important}
 html[data-tw-radius] .hk-contact{border-radius:50%!important}
 html[data-tw-radius] .hk-tip{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .hk-badge{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .cb-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .al-badge{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .pl-row>.pl-ext,html[data-tw-radius] [data-tw-radius] .pl-row>.pl-ext{border-radius:0!important}
 html[data-tw-radius] .fz-badge{border-radius:var(--tw-pill,999px)!important}
@@ -884,6 +828,7 @@ html[data-tw-radius] .pl-more-dots i{border-radius:50%!important}
 html[data-tw-radius] .pl-more-retry{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tabs{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tab{border-radius:var(--tw-pill,999px)!important}
+@media (max-width:700px){html[data-tw-radius] .fa-admin-tabs{border-radius:calc(18px * var(--tw-r))!important}}
 html[data-tw-radius] .ex-kpis>div{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-group{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-bar{border-radius:var(--tw-pill,999px)!important}
@@ -1064,56 +1009,6 @@ html[data-tw-light]:not(:has(.landing)) .profile-back{color:#3d3d3d!important}
 html[data-tw-light]:not(:has(.landing)) .outcome-badge{background:#ecece9!important}
 html[data-tw-light]:not(:has(.landing)) .outcome-badge.accepted{background:#e2e2df!important}
 html[data-tw-light]:not(:has(.landing)) .loading-line{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .clusters-intro p{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intro-badge{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-field{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-field .input{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-search svg{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-refresh{color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-refresh small{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-icon-button{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-main-head p{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-count{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-map-tabs button{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-map-tabs button:hover{color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-legend{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-directory-group h3{color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-directory-group h3 span{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-topology{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-row>strong{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-seat{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-seat:hover,html[data-tw-light]:not(:has(.landing)) .cluster-seat:focus-visible{background:#e2e2df!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-seat.occupied{background:#e2e2df!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-seat.available{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-seat.unknown{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-loading,html[data-tw-light]:not(:has(.landing)) .cluster-empty-state{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-empty-state strong{color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-side-card p{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-stats>div{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-stats span{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-search-results button{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-search-results small{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-detail-close{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-occupant{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-occupant span{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-state-pill{background:#e2e2df!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-state-pill.occupied{background:#e2e2df!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-state-pill.available{background:#e2e2df!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-floor-shell{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-zoom{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-zoom button{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intra .cluster-map-tabs button{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intra-side{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intra-totals button{border-bottom:1px solid #00000012!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intra-totals button small{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-live h2{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-live li{border-bottom:1px solid #00000012!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-live button:hover{background:#00000005!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-live button small{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-live>p{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .cluster-intra-status{color:#5f5f5f!important}
-@media (max-width:1050px){html[data-tw-light]:not(:has(.landing)) .cluster-intra-totals button{border:1px solid #00000012!important}}
-@media (max-width:760px){html[data-tw-light]:not(:has(.landing)) .cluster-pan-hint{color:#5f5f5f!important}}
 html[data-tw-light]:not(:has(.landing)) ::-webkit-scrollbar-thumb{background:#e2e2df!important}
 html[data-tw-light]:not(:has(.landing)) ::-webkit-scrollbar-track{background:#ffffff!important}
 html[data-tw-light]:not(:has(.landing)) .panel{background:#ecece9!important}
@@ -1402,6 +1297,7 @@ html[data-tw-light]:not(:has(.landing)) .ac-toggle{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-toggle i{background:#d6d6d2!important}
 html[data-tw-light]:not(:has(.landing)) .ac-request time{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ac-request p{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .cb-form input,html[data-tw-light]:not(:has(.landing)) .cb-form select{background:#ecece9!important;color:#141414!important;border:1px solid #00000014!important}
 html[data-tw-light]:not(:has(.landing)) .hk-rules{color:#3d3d3d!important}
 html[data-tw-light]:not(:has(.landing)) .hk-tip{background:#141414!important;color:#fff!important}
 html[data-tw-light]:not(:has(.landing)) .gh-tip{background:#141414!important;color:#fff!important}
@@ -1569,8 +1465,6 @@ html[data-tw-light]:not(:has(.landing)) .ap-role-pick button{background:#ffffff!
 html[data-tw-light]:not(:has(.landing)) .ap-role-pick button:hover{background:#e2e2df!important;color:#141414!important}
 html[data-tw-light]:not(:has(.landing)) .ap-note{background:#ffffff!important}
 html:not([data-tw-light]):not(:has(.landing)){--primary:#a7d8b1!important;--ring:#a7d8b1!important}
-html:not([data-tw-light]):not(:has(.landing)) .cluster-intra-totals button strong{background:#d9767b12!important}
-html:not([data-tw-light]):not(:has(.landing)) .cluster-live button b{background:#a7d8b11a!important}
 html:not([data-tw-light]):not(:has(.landing)){--mint:#a7d8b1!important;--lilac:#c9a3d6!important;--green:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .avatar{background:#cdaed8!important}
 html:not([data-tw-light]):not(:has(.landing)) .pl-dot-mint{background:#a7d8b1!important}

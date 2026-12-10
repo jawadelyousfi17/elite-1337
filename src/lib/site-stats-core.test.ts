@@ -16,6 +16,7 @@ describe('normalizePath', () => {
   it('ignores admin, api, unknown and malformed paths', () => {
     expect(normalizePath('/admin/stats')).toBeNull();
     expect(normalizePath('/api/track')).toBeNull();
+    expect(normalizePath('/clusters')).toBeNull();
     expect(normalizePath('/wp-login.php')).toBeNull();
     expect(normalizePath('leaderboard')).toBeNull();
     expect(normalizePath(`/${'a'.repeat(300)}`)).toBeNull();

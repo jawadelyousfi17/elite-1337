@@ -34,16 +34,6 @@ The private dashboard and each on-site student profile show the latest updated p
 
 The XP calculator supports a student's progress or a custom starting level. Click the pencil beside the starting level, type a value such as `10.89` (0–30, up to two decimal places), then press Enter or click away to save; Escape cancels. Custom plans offer both Common Core tracks and Advanced projects, count each project's full XP, and carry no personal completion history, rank, or automatic coalition bonus. The coalition bonus toggle and percentage remain available for custom plans, with the clan row hidden; the bonus starts off until enabled. Changing the custom starting level keeps the selected projects and marks. `/xp?level=10.89` opens that starting point directly. It uses the existing project catalogs without fetching a student's journey or coalition.
 
-## Cluster Explorer (V3)
-
-The protected `/clusters` route supports Khouribga, Benguerir, Tétouan, and Rabat. It requires a 42 session and verified membership in at least one of those campuses. Members can switch among the four campuses. The 42 API's `/v2/campus/:id/locations?filter[active]=true` endpoint supplies active sessions; the server verifies every active page before publishing occupancy. Host groups, rows and positions are derived from workstation names, so campuses need not share cluster IDs or prefixes. Occupied seats show the student login, signed-proxy Intra avatar and relative login time already included in the active-location response; this adds no per-student API reads. Raw location records and photo CDN URLs never reach the browser.
-
-The logical map combines current active hosts with a bounded sample of up to 500 recent campus location records. That sample is **not** a complete enabled-seat inventory. Occupied means one valid open session on a host from a complete, fresh snapshot. Conflicts, malformed or stale sessions, incomplete API pages, and old snapshots are Unknown. Available still requires a verified enabled inventory entry and no active session; because no authoritative inventory has been provided yet, outlined posts are observed workstations rather than a claim that every one is vacant.
-
-The Intra cluster screens supplied for Khouribga are the interaction reference: cluster tabs, descending row labels and avatar-filled occupied desks. They are not verified workstation coordinates. `src/lib/cluster-layout.ts` defines a version-controlled physical-layout registry with campus, cluster, workstation, x/y position, optional rotation and room label, and enabled status. It remains empty until an authoritative layout is supplied; meanwhile the UI renders an explicitly labeled logical map from each hostname's cluster, row and position.
-
-The client checks for updates every 60 seconds while visible and avoids overlapping requests. Active-host snapshots are cached server-side for 180 seconds; the recent-host sample is cached for one day. The UI shows the actual snapshot time and marks states Unknown after four minutes or an API failure. These caches limit API traffic but, like the ranking cache, do not provide a global request budget across all serverless instances. If traffic outgrows the current setup, the smallest viable addition is a shared cache and distributed rate limiter; a database is not needed for cluster occupancy.
-
 ## API limits and caching
 
 The shared server-side 42 client spaces requests at least 600 ms apart and caps its own traffic at 1,180 requests per hour per server instance, leaving a small margin under the stated 1,200/hour application limit. HTTP 429 and transient server failures use bounded exponential backoff. The initial complete fetch is about a few dozen paginated requests and can take tens of seconds.
@@ -63,7 +53,7 @@ npm run build
 npm run verify:api  # optional live check; uses your 42 API request budget
 ```
 
-Tests cover cohort semantics, Piscine filters and admission uncertainty, ties, campus scope, eligibility, pagination, incomplete pages, HTTP 429 retry, logtime boundaries and overlap, and the local hourly budget. V3 tests cover workstation normalization, campus groups, session conflicts and staleness, availability versus Unknown, disabled seats, privacy, membership checks, authenticated endpoint behavior, and API failure fallback. V3.1 tests cover upload validation, owner checks, private reads, replacement, deletion, batched mapping, missing objects, and storage errors. Mock fixtures exist only in tests and never appear as real student records.
+Tests cover cohort semantics, Piscine filters and admission uncertainty, ties, campus scope, eligibility, pagination, incomplete pages, HTTP 429 retry, logtime boundaries and overlap, and the local hourly budget. V3.1 tests cover upload validation, owner checks, private reads, replacement, deletion, batched mapping, missing objects, and storage errors. Mock fixtures exist only in tests and never appear as real student records.
 
 ## Vercel deployment
 

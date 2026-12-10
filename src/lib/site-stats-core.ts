@@ -23,7 +23,7 @@ export function recordsOnHost(host: string | null | undefined, extra = process.e
   return [...UMAMI_DOMAINS.split(','), ...extra.split(',')].map((entry) => entry.trim().toLowerCase()).filter(Boolean).includes(name);
 }
 
-const SECTIONS = new Set(['', 'leaderboard', 'stats', 'corrections', 'clusters', 'piscines', 'students', 'xp', 'offers', 'me', 'privacy', 'terms', 'denied', 'removed']);
+const SECTIONS = new Set(['', 'leaderboard', 'stats', 'corrections', 'piscines', 'students', 'xp', 'offers', 'me', 'privacy', 'terms', 'denied', 'removed']);
 
 /**
  * Turns a browser path into a page name for the stats: known sections only, query dropped, and anything after a
