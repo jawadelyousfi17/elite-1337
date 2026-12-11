@@ -7,17 +7,14 @@ import { loadLockedTeams } from '@/lib/locked-teams';
 import { photoReferences } from '@/lib/avatars/intra-photo';
 import { searchProjects, searchStudents, type ProjectHit } from '@/lib/student-search';
 import { withTimeout } from '@/lib/timeout';
-import { isAccessAdmin } from '@/lib/user-controls';
 
 export const dynamic = 'force-dynamic';
 const noStore = { 'Cache-Control': 'private, no-store' };
 
-/** Command center search (admins only): students from the cached rankings and projects from the viewer's campus correction caches. Never waits long on a cold cache. */
+/** Command center search for every signed-in student: students from the cached rankings and projects from the viewer's campus correction caches. Never waits long on a cold cache. */
 export async function GET(request: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) return Response.json({ students: [], projects: [] }, { status: 401, headers: noStore });
-  // Admin-only for now, like the navbar button.
-  if (!await isAccessAdmin(session.user.login)) return Response.json({ students: [], projects: [] }, { status: 404, headers: noStore });
   const q = (request.nextUrl.searchParams.get('q') ?? '').trim().slice(0, 40);
   if (q.length < 2) return Response.json({ students: [], projects: [] }, { headers: noStore });
   const state = await loadRankingDataset();

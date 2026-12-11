@@ -117,7 +117,7 @@ export function WrappedStory({ wrapped, site, display }: { wrapped: Wrapped; sit
       </div>
       <canvas ref={canvas} width={STORY_W} height={STORY_H} className={cn('wr-canvas', !fonts && 'is-loading')} role="img" aria-label={label(slide)}/>
       <p className="wr-note" role="status">{note}</p>
-      <button type="button" className="wr-share" {...own} onClick={download} disabled={busy || !fonts}><Download size={18}/>Download this story</button>
+      <button type="button" className="wr-share" {...own} onClick={download} data-umami-event="wrapped-download" data-umami-event-page={slide.id} disabled={busy || !fonts}><Download size={18}/>Download this story</button>
     </div>
   </section>;
 }

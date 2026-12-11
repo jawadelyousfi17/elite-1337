@@ -6,6 +6,7 @@ describe('normalizePath', () => {
     expect(normalizePath('/')).toBe('/');
     expect(normalizePath('/leaderboard?campus=16&q=jdoe')).toBe('/leaderboard');
     expect(normalizePath('/stats/')).toBe('/stats');
+    expect(normalizePath('/wrapped')).toBe('/wrapped');
   });
   it('folds profiles and ids so no login is stored', () => {
     expect(normalizePath('/students/jdoe')).toBe('/students/:id');

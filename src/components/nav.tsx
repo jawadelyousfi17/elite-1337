@@ -51,7 +51,7 @@ export async function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
       {loggedIn ? <>
         <nav className="navlinks" aria-label="Main navigation"><NavLinks variant="top"/></nav>
         <div className="nav-actions">
-        <div className="nav-tools">{admin && <NavSearch/>}{wrappedSeason() && <WrappedNavBadge year={wrappedYear()}/>}<Announcements/><ThemeToggle/><GitHubStars variant="nav"/></div>
+        <div className="nav-tools"><NavSearch/>{wrappedSeason() && <WrappedNavBadge year={wrappedYear()}/>}<Announcements/><ThemeToggle/><GitHubStars variant="nav"/></div>
         <Suspense fallback={<NavRank ranks={null} login={login} logout={logout} admin={admin}/>}><RankedChip login={login} admin={admin}/></Suspense>
         </div>
       </> : <nav className="navlinks" aria-label="Main navigation"><Link href="/">Home</Link></nav>}
