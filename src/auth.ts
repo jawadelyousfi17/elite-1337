@@ -3,10 +3,11 @@ import type { OAuthConfig } from 'next-auth/providers';
 import { z } from 'zod';
 import { isAnonymized } from '@/lib/anonymous';
 import { DEMO_USER, isDemo } from '@/lib/demo';
+import { intraPhotoPath } from '@/lib/avatars/intra-photo';
 import { userControl } from '@/lib/user-controls';
 
 type FortyTwoProfile = Record<string, unknown>;
-const identitySchema = z.object({ id: z.number().int().positive(), login: z.string().min(1) });
+const identitySchema = z.object({ id: z.number().int().positive(), login: z.string().min(1), displayname: z.string().nullish(), first_name: z.string().nullish(), last_name: z.string().nullish(), image: z.object({ link: z.string().nullish(), versions: z.object({ small: z.string().nullish() }).nullish() }).nullish() });
 const provider: OAuthConfig<FortyTwoProfile> = {
   id: '42', name: '42 Intra', type: 'oauth',
   authorization: { url: 'https://api.intra.42.fr/oauth/authorize', params: { scope: 'public' } },
@@ -33,7 +34,7 @@ const provider: OAuthConfig<FortyTwoProfile> = {
   checks: ['state'],
   profile(profile) {
     const user = identitySchema.parse(profile);
-    return { id: String(user.id), name: user.login, email: null, image: null, login: user.login };
+    return { id: String(user.id), name: [user.first_name, user.last_name].filter(Boolean).join(' ') || user.displayname || user.login, email: null, image: null, login: user.login, presencePhoto: intraPhotoPath(user.image) };
   }
 };
 const real = NextAuth({
@@ -47,11 +48,11 @@ const real = NextAuth({
       return control && !control.allowed ? '/denied?reason=blocked' : true;
     },
     async jwt({ token, user, account }) {
-      if (user && account?.provider === '42') { token.fortyTwoId = account.providerAccountId; token.login = user.login; }
+      if (user && account?.provider === '42') { token.fortyTwoId = account.providerAccountId; token.login = user.login; token.presencePhoto = user.presencePhoto; }
       const login = typeof token.login === 'string' ? token.login : null, control = await userControl(login);
       return isAnonymized(login) || control?.anonymized || control?.allowed === false ? null : token;
     },
-    session({ session, token }) { session.user.id = String(token.fortyTwoId); session.user.login = String(token.login); return session; }
+    session({ session, token }) { session.user.id = String(token.fortyTwoId); session.user.login = String(token.login); session.user.presencePhoto = typeof token.presencePhoto === 'string' ? token.presencePhoto : null; return session; }
   }
 });
 
