@@ -3,7 +3,7 @@ import { Avatar } from '@/components/avatar';
 import { ArrowUpRight } from '@/components/icons';
 import { intraPhotoUrl } from '@/lib/avatars/intra-photo';
 import { requireStudent } from '@/lib/guard';
-import { isFeedbackAdmin } from '@/lib/feedback';
+import { isAccessAdmin } from '@/lib/user-controls';
 import { onlineUsers } from '@/lib/online-users';
 import { withTimeout } from '@/lib/timeout';
 import { AdminTabs } from '../admin-tabs';
@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 /** Admin-only presence shows the latest page without keeping a browsing history. */
 export default async function OnlinePage() {
   const user = await requireStudent();
-  if (!isFeedbackAdmin(user.login)) notFound();
+  if (!await isAccessAdmin(user.login)) notFound();
   const users = await withTimeout(onlineUsers(), 2500, null);
   return <main className="shell of fa on">
     <header className="of-head"><div><h1>Online users</h1><p>Signed-in students active in the last 2 minutes · Refreshes every 30 seconds</p></div></header>
