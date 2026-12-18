@@ -2515,3 +2515,15 @@ html:not([data-tw-light]):not(:has(.landing)) .pp-summary>div.is-not-accepted{ba
 @media(prefers-reduced-motion:reduce){.wb-nav::before{animation:none}.wb-nav{transition:none}}
 /* The navbar GitHub button is hidden for now; the landing one stays */
 .nav-tools .gh-stars.is-nav{display:none}
+
+/* Admin online users */
+.on-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:12px; padding:16px; }
+.on-card { display:flex; align-items:center; gap:12px; padding:16px; background:#202020; border:1px solid #303030; border-radius:14px; min-width:0; }
+.on-card .avatar { flex-shrink:0; }
+.on-details { flex:1; min-width:0; }
+.on-details h3 { font-size:14px; margin:0 0 4px; overflow-wrap:anywhere; }
+.on-details > span { font-size:12px; color:#999; }
+.on-details p { font-size:12px; color:#999; margin:10px 0 0; overflow-wrap:anywhere; }
+.on-details strong { color:#ddd; font-weight:500; }
+.on-intra { display:inline-flex; align-items:center; gap:4px; flex-shrink:0; text-decoration:none; }
+@media (max-width:760px) { .on-grid { padding:12px; } .on-card { padding:12px; gap:10px; } }

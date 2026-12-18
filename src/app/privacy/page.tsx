@@ -32,13 +32,14 @@ export default function Privacy() {
         <p>Your browser keeps a few small settings in local storage: theme and race sound on or off. They never leave your device, and clearing your browser data removes them.</p>
       </> },
       { id: 'analytics', title: 'Analytics', body: <>
+        <p>While you are signed in with a visible tab, administrators can see your name, login, profile photo and latest page in an online-users section. Activity refreshes every 30 seconds and disappears from that section after two minutes without an update. Only the latest page is stored, without search terms or student profile identities; expired records are periodically deleted.</p>
         <p>We use first-party counts and Umami Cloud to understand visits and a few clicks. General analytics use random or keyed identifiers and the admin stats page shows counts, not names. We never send logins, names or search text to Umami. Search and filter values in the address bar are ignored.</p>
       </> },
       { id: 'others', title: 'Services we rely on', body: <>
         <ul>
           <li><strong>42 Intra</strong>: sign-in and all student data.</li>
           <li><strong>Vercel</strong>: hosting. Like any web host, it keeps short technical logs, such as IP addresses and errors.</li>
-          <li><strong>Neon</strong>: the database that keeps feedback and first-party visit counts.</li>
+          <li><strong>Neon</strong>: the database that keeps feedback, first-party visit counts and temporary online presence.</li>
           <li><strong>Discord</strong>: team notifications for new feedback.</li>
           <li><strong>Umami Cloud</strong>: visit counts.</li>
         </ul>
