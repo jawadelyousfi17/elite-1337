@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import { Avatar } from '@/components/avatar';
 import { ArrowUpRight } from '@/components/icons';
 import { intraPhotoUrl } from '@/lib/avatars/intra-photo';
+import { loadRankingDataset } from '@/lib/dataset';
+import { fillOnlineProfiles } from '@/lib/online-user-profiles';
 import { requireStudent } from '@/lib/guard';
 import { isAccessAdmin } from '@/lib/user-controls';
 import { onlineUsers } from '@/lib/online-users';
@@ -16,7 +18,10 @@ export const dynamic = 'force-dynamic';
 export default async function OnlinePage() {
   const user = await requireStudent();
   if (!await isAccessAdmin(user.login)) notFound();
-  const users = await withTimeout(onlineUsers(), 2500, null);
+  const active = await withTimeout(onlineUsers(), 2500, null);
+  const needsProfiles = active?.some((student) => !student.photo || !student.name || student.name === student.login);
+  const ranking = needsProfiles ? await withTimeout(loadRankingDataset(), 1500, { status: 'unavailable' } as const) : null;
+  const users = active && ranking?.status === 'ready' ? fillOnlineProfiles(active, [...ranking.data.students, ...ranking.data.blackholed]) : active;
   return <main className="shell of fa on">
     <header className="of-head"><div><h1>Online users</h1><p>Signed-in students active in the last 2 minutes · Refreshes every 30 seconds</p></div></header>
     <AdminTabs current="/admin/online"/>
@@ -29,6 +34,6 @@ export default async function OnlinePage() {
         <a className="pl-chip on-intra" href={`https://profile.intra.42.fr/users/${encodeURIComponent(student.login)}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${student.login} on Intra`}>Intra <ArrowUpRight size={14}/></a>
       </article>)}</div>}
     </section>
-    <p className="ao-foot">Only visible tabs report activity. Page names exclude search terms and student profile identities. Older sign-ins show the login until the student signs in again.</p>
+    <p className="ao-foot">Only visible tabs report activity. Page names exclude search terms and student profile identities. Missing profile details use the shared student rankings when available.</p>
   </main>;
 }
