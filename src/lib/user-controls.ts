@@ -105,6 +105,23 @@ export async function setUserControl(login: string, field: UserControlField, val
   }
 }
 
+/** A student's own removal request: hidden and blocked in one write, so they never stay half removed. False when persistence is unavailable. */
+export async function removeStudent(login: string, actor: string) {
+  if (!process.env.DATABASE_URL) return false;
+  const normalized = login.trim().toLowerCase();
+  try {
+    await ensureTable();
+    await sql()`
+      insert into user_controls (login, anonymized, allowed, updated_by) values (${normalized}, true, false, ${actor})
+      on conflict (login) do update set anonymized = true, allowed = false, updated_at = now(), updated_by = ${actor}`;
+    cached = undefined;
+    return true;
+  } catch (error) {
+    console.error('Student removal failed:', error instanceof Error ? error.name : 'unknown');
+    return false;
+  }
+}
+
 /** Removes database overrides so environment defaults apply again. */
 export async function clearUserControl(login: string) {
   if (!process.env.DATABASE_URL) return false;

@@ -14,6 +14,10 @@ describe('hide requests', () => {
     expect(body.allowed_mentions).toEqual({ parse: [] });
     expect(body.embeds[0].description).toBe('I prefer privacy');
   });
+  it('tells the team whether the removal was already applied', () => {
+    expect(hideRequestPayload('jel-yous', 'I prefer privacy', true).embeds[0].fields[0].value).toMatch(/^Already applied/);
+    expect(hideRequestPayload('jel-yous', 'I prefer privacy', false).embeds[0].fields[0].value).toMatch(/^Automatic removal failed/);
+  });
 });
 
 describe('requestsFirst', () => {

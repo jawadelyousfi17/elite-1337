@@ -13,7 +13,7 @@ type Step = 'form' | 'sure' | 'done';
 /** Other parts of the app (the profile menu) open this dialog with this event. */
 export const OPEN_HIDE_ME = 'hide-me:open';
 
-/** Asks to have the student's profile removed from the app: form, then an "are you sure?", then a goodbye. The team handles it by hand. */
+/** Removes the student's profile from the app: form, then an "are you sure?", then a goodbye. The removal applies at once. */
 export function HideMe() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>('form');
@@ -37,7 +37,9 @@ export function HideMe() {
   const change = (next: boolean) => {
     if (busy.current) return;
     setOpen(next);
-    if (!next) { setStep('form'); setError(''); setAttempted(false); if (step === 'done') { setReason(''); setAcknowledged(false); } }
+    // Once removed the student has no access left, so closing leaves for the page that says so.
+    if (!next && step === 'done') { window.location.assign('/removed'); return; }
+    if (!next) { setStep('form'); setError(''); setAttempted(false); }
   };
 
   /** Confirm: go on when the form is complete, otherwise point at what is missing and focus it. */
@@ -108,7 +110,7 @@ export function HideMe() {
         {step === 'done' && <div className="sv-step sv-done">
           <Image className="fb-art" src="/assets/hide-me/goodbye.webp" alt="" width={80} height={80}/>
           <Dialog.Title className="sv-title">We&apos;re sad to see you go!</Dialog.Title>
-          <p className="sv-lead" id="hm-lead">We will remove your profile as soon as possible. We will let you know via Discord! If you change your mind, contact the admin.</p>
+          <p className="sv-lead" id="hm-lead">Your profile is now removed and your access is closed. If you change your mind, contact the admin.</p>
           <div className="sv-actions hm-actions"><Dialog.Close className="sv-primary">Close</Dialog.Close></div>
         </div>}
       </Dialog.Content>
