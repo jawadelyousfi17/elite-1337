@@ -35,7 +35,7 @@ function tokenMatches(query: string, word: string): boolean {
 /** True when every query word matches the login, the joined name, or one name word, allowing small typos. */
 export function matchesSearch(query: string, fields: (string | null | undefined)[]): boolean {
   const terms = normalize(query).split(' ').filter(Boolean);
-  if (!terms.length) return true;
+  if (!terms.length) return !query.trim();
   const texts = fields.filter((field): field is string => !!field).map(normalize);
   const words = texts.flatMap((text) => [text.replace(/ /g, ''), ...text.split(' ')]);
   return terms.every((term) => words.some((word) => tokenMatches(term, word)));
