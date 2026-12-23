@@ -24,7 +24,7 @@ describe('smart student search', () => {
     expect(matchesSearch('yoz', ylagmah)).toBe(false);
     expect(matchesSearch('', ylagmah)).toBe(true);
   });
-    it('matches nobody when the query has no usable letters', () => {
+  it('matches nobody when the query has no usable letters', () => {
     expect(matchesSearch('احمديوو', ylagmah)).toBe(false);
     expect(matchesSearch('--', ylagmah)).toBe(false);
   });
