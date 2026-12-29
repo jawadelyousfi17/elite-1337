@@ -1,7 +1,7 @@
 'use client';
 
-import { Dialog } from 'radix-ui';
 import Image from 'next/image';
+import { Dialog } from 'radix-ui';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Discord, Mail, X } from '@/components/icons';
 import { HackerBadge } from '@/components/hacker-badge';
@@ -30,7 +30,7 @@ export function HackMe() {
           <Image className="fb-art" src="/assets/hack-me/security-shield.webp" alt="" width={80} height={80}/>
           <Dialog.Title className="sv-title">Try hack me</Dialog.Title>
           <p className="sv-lead" id="hk-lead">You have the green light to pentest Elite 1337. Find a real vulnerability and you get the <HackerBadge/> badge next to your login, everywhere on the site.</p>
-          <ul className="hk-rules">{RULES.map((rule) => <li key={rule}><span aria-hidden="true">✅</span>{rule}</li>)}</ul>
+          <ul className="hk-rules">{RULES.map((rule) => <li key={rule}><Check size={16} aria-hidden="true"/>{rule}</li>)}</ul>
           <div className="sv-actions">
             <span className="hk-contacts">
               <button type="button" className="hk-contact is-discord" onClick={copyDiscord} aria-label={copied ? 'Discord username copied' : `Copy Discord username ${CONTACT_DISCORD}`}>

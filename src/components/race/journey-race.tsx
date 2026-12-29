@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Journey, Stop } from '@/lib/journey';
 import { circlesDone } from '@/lib/circles';
-import { Check, Crown, Muted, Sound, X } from '@/components/icons';
+import { Check, Crown, Muted, Sound, Star, X } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { hushSfx, playSfx, unlockSfx, type Cue } from './race-sfx';
 
@@ -128,7 +128,7 @@ function Lane({ runner, timeline, t, finished, versus, width, leading = false }:
       const index = done.findIndex((stop) => stop.slug === circle.slug);
       const stop = done[index], unlocked = (shown.get(index) ?? 0) >= stop.attempts.length;
       return <div key={circle.circle} className={cn('race-circle', unlocked && 'is-unlocked')} style={{ left: hurdleX(index) + GAP / 2 }} title={`Circle ${circle.circle} done · ${fmtDate(circle.at)}`}>
-        <span className="race-circle-star" aria-hidden="true">★</span>
+        <span className="race-circle-star" aria-hidden="true"><Star size={18} weight="fill"/></span>
         <span className="race-circle-label">{unlocked ? `Circle ${circle.circle} finished` : `Circle ${circle.circle}`}</span>
       </div>;
     })}
@@ -276,7 +276,7 @@ export function JourneyRace({ runners, label }: { runners: Runner[]; label: stri
       <button type="button" className="race-play" onClick={() => { if (sound) unlockSfx(); live.current = !playing || finished; if (finished) replay(); else setPlaying(!playing); }}>{finished ? played ? 'Replay' : 'Play' : playing ? 'Pause' : 'Play'}</button>
       <div className="race-progress" style={{ '--p': `${total ? t / total * 100 : 0}%` } as React.CSSProperties}>
         <input type="range" className="race-scrub" min={0} max={Math.ceil(total)} value={Math.round(t)} onChange={(event) => { live.current = false; setPlaying(false); setPlayed(true); followAll(); setT(Math.min(total, Number(event.target.value))); }} aria-label="Race position" aria-valuetext={versus && msPerDay ? `Day ${Math.floor(t / msPerDay)}` : `${Math.round(t / total * 100)}%`}/>
-        {marks.map((mark) => <span key={mark.circle} className={cn('race-mark', t >= mark.t && 'is-on')} style={{ left: `${mark.t / total * 100}%` }} title={`Circle ${mark.circle}`} aria-hidden="true">★</span>)}
+        {marks.map((mark) => <span key={mark.circle} className={cn('race-mark', t >= mark.t && 'is-on')} style={{ left: `${mark.t / total * 100}%` }} title={`Circle ${mark.circle}`} aria-hidden="true"><Star size={18} weight="fill"/></span>)}
         <span className="race-progress-ends" aria-hidden="true"><span>Start</span><span>{runners[0].journey.fell ? 'Blackholed' : 'Today'}</span></span>
       </div>
       <div className="race-speed" role="group" aria-label="Speed">{[1, 2, 4].map((value) => <button key={value} type="button" aria-pressed={speed === value} onClick={() => setSpeed(value)}>{value}×</button>)}</div>

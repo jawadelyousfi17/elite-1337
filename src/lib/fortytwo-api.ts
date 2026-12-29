@@ -120,6 +120,20 @@ export class FortyTwoClient {
     }
     throw new Error('42 API retry limit reached');
   }
+  /** Shared attribute snapshots must be complete before a missing student can mean no association. */
+  async completeList<T extends { id: number }>(path: string, schema: z.ZodType<T>, params: Record<string, string>, maxPages: number, readPage?: (number: number) => Promise<{ data: T[]; total: number | null }>): Promise<T[]> {
+    const page = readPage ?? ((number: number) => this.request(path, z.array(schema), { ...params, sort: 'id', 'page[size]': '100', 'page[number]': String(number) }));
+    const first = await page(1);
+    if (first.total === null || Math.ceil(first.total / 100) > maxPages) throw new IncompletePopulationError('Attribute snapshot exceeds its request budget or omitted its count');
+    const all = [...first.data];
+    for (let number = 2; number <= Math.ceil(first.total / 100); number++) {
+      const next = await page(number);
+      if (next.total !== first.total) throw new IncompletePopulationError('Attribute snapshot changed during pagination');
+      all.push(...next.data);
+    }
+    if (all.length !== first.total || new Set(all.map((record) => record.id)).size !== all.length) throw new IncompletePopulationError('Attribute snapshot is incomplete');
+    return all;
+  }
   // CDN photo downloads are not 42 API calls, so they skip the API request pacer.
   async cdnPhoto(path: string): Promise<Uint8Array<ArrayBuffer> | null> {
     if (!validPhotoPath(path)) return null;

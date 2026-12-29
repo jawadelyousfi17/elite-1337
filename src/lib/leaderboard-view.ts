@@ -1,3 +1,4 @@
+import { matchesAcademic } from './academic';
 import { z } from 'zod';
 import { cohortSchema } from './cohorts';
 import { campusName, type BlackholedStudent, type RankingDataset } from './dataset';
@@ -12,6 +13,8 @@ import type { RankRowData } from '@/components/rank-row';
 /** Shared by the leaderboard page and its rows endpoint, so both read the same filters and pages. */
 export const ALL = 'all';
 export const filtersSchema = z.object({
+  status: z.enum(['cadet', 'transcender']).optional(),
+  cc: z.enum(['completed', 'in-progress']).optional(),
   campus: z.coerce.number().int().positive().optional(),
   cohort: cohortSchema.optional(),
   q: z.string().trim().max(40).optional(),
@@ -26,7 +29,7 @@ type Profile = { campus_users: { campus_id: number; is_primary?: boolean | null 
 
 export const leaderboardHref = (filters: Partial<Filters>) => {
   const params = new URLSearchParams();
-  for (const key of ['campus', 'cohort', 'q', 'bh'] as const) params.set(key, filters[key] ? String(filters[key]) : '');
+  for (const key of ['campus', 'cohort', 'q', 'bh', 'status', 'cc'] as const) params.set(key, filters[key] ? String(filters[key]) : '');
   if (filters.order) params.set('order', filters.order);
   if (filters.page && filters.page > 1) params.set('page', String(filters.page));
   return `/leaderboard?${params}`;
@@ -42,6 +45,7 @@ export function resolveFilters(raw: Raw, dataset: RankingDataset, profile: Profi
   const parsed = filtersSchema.safeParse({
     campus: param('campus') === undefined ? defaultCampus : param('campus') || undefined,
     cohort: param('cohort') === undefined ? defaultCohort : param('cohort') || undefined,
+    status: param('status') || undefined, cc: param('cc') || undefined,
     q: raw.q || undefined, bh: raw.bh || undefined, page: raw.page || 1, order: raw.order || undefined,
   });
   const filters: Filters = parsed.success ? parsed.data : { campus: defaultCampus, cohort: defaultCohort, page: 1 };
@@ -53,7 +57,7 @@ export function resolveFilters(raw: Raw, dataset: RankingDataset, profile: Profi
 export function listPage(dataset: RankingDataset, filters: Filters, ownId?: number, seen?: ReadonlyMap<number, string | null>) {
   const blackholedMode = filters.bh === 'blackholed', alumniMode = filters.bh === 'alumni', frozenMode = filters.bh === 'frozen', everyoneMode = filters.bh === 'all';
   const { rows, matches, total: rankedTotal, page: rankedPage, pages: rankedPages } = selectLeaderboard(dataset.students, { ...filters, alumni: alumniMode, frozen: frozenMode, seen }, ownId);
-  const inScope = (student: BlackholedStudent) => (!filters.campus || student.campusIds.includes(filters.campus)) && (!filters.cohort || student.commonCoreCohort === filters.cohort) && (!filters.q || matchesSearch(filters.q, [student.login, student.displayName]));
+  const inScope = (student: BlackholedStudent) => matchesAcademic(student, filters) && (!filters.campus || student.campusIds.includes(filters.campus)) && (!filters.cohort || student.commonCoreCohort === filters.cohort) && (!filters.q || matchesSearch(filters.q, [student.login, student.displayName]));
   const lost = blackholedMode || everyoneMode ? dataset.blackholed.filter((student) => !student.anonymous && inScope(student)) : [];
   if (filters.order === 'desc') lost.reverse();
   const merged = blackholedMode ? lost : everyoneMode ? mergeByLevel(matches, lost, filters.order) : [];
@@ -81,14 +85,14 @@ export function avatarsFor(people: { id: number; photo?: string | null }[]) {
 /** Keeps badge data on visible rows so anonymous students retain only their place. */
 export function rowData(dataset: RankingDataset, view: ReturnType<typeof listPage>, avatars: Record<number, string>, userId: string, badges?: ReadonlyMap<string, CustomBadge[]>): RankRowData[] {
   const campus = (ids: number[]) => ids.map((id) => campusName(dataset, id)).join(' · ');
-  const lostRow = (student: BlackholedStudent): RankRowData => ({ kind: 'lost', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null, hacker: !!student.hacker, blackholedAt: student.blackholedAt, badges: badges?.get(student.login.toLowerCase()) });
+  const lostRow = (student: BlackholedStudent): RankRowData => ({ kind: 'lost', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null, hacker: !!student.hacker, academicStatus: student.academicStatus, commonCore: student.commonCore, coalitions: student.coalitions, coalitionKnown: student.coalitionKnown, blackholedAt: student.blackholedAt, badges: badges?.get(student.login.toLowerCase()) });
   if (view.blackholedMode) return view.lostRows.map(lostRow);
   return view.listed.map((student) => !('rank' in student) ? lostRow(student) : student.anonymous ? {
     // Nothing but the place in the list leaves the server for an anonymous student.
     kind: 'ranked', id: student.id, login: 'Anonymous student', level: 0, year: null, campus: '', src: null, hacker: false, rank: student.rank, mine: false, alumni: false, frozen: false, anonymous: true,
   } as RankRowData : ({
     kind: 'ranked', id: student.id, login: student.login, level: student.level, year: student.commonCoreCohort, campus: campus(student.campusIds), src: avatars[student.id] ?? null,
-    hacker: !!student.hacker, badges: badges?.get(student.login.toLowerCase()), rank: student.rank, mine: String(student.id) === userId, alumni: !!student.alumni, frozen: !!student.frozen, ...(student.frozen && view.seen?.get(student.id) ? { lastSeen: view.seen.get(student.id)! } : {}),
+    hacker: !!student.hacker, academicStatus: student.academicStatus, commonCore: student.commonCore, coalitions: student.coalitions, coalitionKnown: student.coalitionKnown, badges: badges?.get(student.login.toLowerCase()), rank: student.rank, mine: String(student.id) === userId, alumni: !!student.alumni, frozen: !!student.frozen, ...(student.frozen && view.seen?.get(student.id) ? { lastSeen: view.seen.get(student.id)! } : {}),
   } as RankRowData));
 }
 

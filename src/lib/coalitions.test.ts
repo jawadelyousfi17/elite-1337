@@ -13,3 +13,14 @@ describe('rankCoalitions', () => {
     expect(ranked[0].total).toBe(3);
   });
 });
+
+it('keeps only official CDN logos and valid hex colours', () => {
+  const ranked = rankCoalitions([
+    { id: 1, name: 'Official', color: '#abcdef', image_url: 'https://cdn.intra.42.fr/coalition/image/1/logo.svg' },
+    { id: 2, name: 'Unavailable', color: '#12345', image_url: 'https://example.org/pretend.svg' },
+    { id: 3, name: 'Missing' },
+  ]);
+  expect(ranked[0].imageUrl).toBe('https://cdn.intra.42.fr/coalition/image/1/logo.svg');
+  expect(ranked[1]).toMatchObject({ imageUrl: null, color: null });
+  expect(ranked[2]).toMatchObject({ imageUrl: null, color: null });
+});

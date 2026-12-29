@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { z } from 'zod';
 import { Avatar } from '@/components/avatar';
-import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight } from '@/components/icons';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Hourglass, Students, TrendUp, Users } from '@/components/icons';
 import { DatasetState } from '@/components/dataset-state';
 import { requireStudent } from '@/lib/guard';
 import { campusName, loadRankingDataset } from '@/lib/dataset';
@@ -78,10 +78,10 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const scope = campusId ? names[campusId] : 'All campuses';
 
   const kpis = [
-    { tone: 'lime', label: 'Active students', value: fmt(stats.active), foot: `${fmt(stats.blackholed90)} blackholed in 90 days` },
-    { tone: 'coral', label: 'Blackholed · 30 days', value: fmt(stats.blackholed30), foot: <>{delta > 0 ? <ArrowUpRight size={13} weight="bold"/> : delta < 0 ? <ArrowDownRight size={13} weight="bold"/> : null}{delta === 0 ? 'Same as' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} vs`} the 30 days before</> },
-    { tone: 'gold', label: 'Average level', value: stats.avgLevel.toFixed(2), foot: `Median ${stats.medianLevel.toFixed(2)}` },
-    { tone: 'blue', label: 'Still in Common Core', value: `${Math.round(stats.survival * 100)}%`, foot: `${fmt(stats.blackholedTotal)} blackholed all time` },
+    { icon: Users, tone: 'lime', label: 'Active students', value: fmt(stats.active), foot: `${fmt(stats.blackholed90)} blackholed in 90 days` },
+    { icon: Hourglass, tone: 'coral', label: 'Blackholed · 30 days', value: fmt(stats.blackholed30), foot: <>{delta > 0 ? <ArrowUpRight size={13} weight="bold"/> : delta < 0 ? <ArrowDownRight size={13} weight="bold"/> : null}{delta === 0 ? 'Same as' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} vs`} the 30 days before</> },
+    { icon: TrendUp, tone: 'gold', label: 'Average level', value: stats.avgLevel.toFixed(2), foot: `Median ${stats.medianLevel.toFixed(2)}` },
+    { icon: Students, tone: 'blue', label: 'Still in Common Core', value: `${Math.round(stats.survival * 100)}%`, foot: `${fmt(stats.blackholedTotal)} blackholed all time` },
   ];
 
   return <main className="shell st">
@@ -100,7 +100,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
 
       <section className="st-kpis" aria-label="Key numbers">
         {kpis.map((kpi) => <div key={kpi.label} className={`st-kpi is-${kpi.tone}`}>
-          <div><span className="st-kpi-label">{kpi.label}</span><strong>{kpi.value}</strong><small>{kpi.foot}</small></div>
+          <div><span className="st-kpi-label"><kpi.icon size={18} aria-hidden="true"/>{kpi.label}</span><strong>{kpi.value}</strong><small>{kpi.foot}</small></div>
         </div>)}
       </section>
 
