@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Students, Waves } from '@/components/icons';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 /**
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export function RankingSwitch({ active, inPanel = false }: { active: 'students' | 'piscine'; inPanel?: boolean }) {
   const students = active === 'students';
   return <nav className={cn('fa-tabs pc-tabs pp-switch', inPanel && 'is-in-panel')} aria-label="Ranking type">
-    <Link href="/leaderboard" className={cn('fa-tab is-students', students && 'is-picked')} aria-current={students ? 'page' : undefined}><Students size={18}/>Students</Link>
-    <Link href="/piscines" className={cn('fa-tab is-piscine', !students && 'is-picked')} aria-current={students ? undefined : 'page'}><Waves size={18}/>Piscine</Link>
+    <Link href="/leaderboard" className={cn('fa-tab is-students', students && 'is-picked')} aria-current={students ? 'page' : undefined}><Image className="pp-switch-art" src="/assets/navigation/students.png" alt="" width={26} height={26} sizes="26px" aria-hidden="true"/>Students</Link>
+    <Link href="/piscines" className={cn('fa-tab is-piscine', !students && 'is-picked')} aria-current={students ? undefined : 'page'}><Image className="pp-switch-art" src="/assets/navigation/piscine.png" alt="" width={26} height={26} sizes="26px" aria-hidden="true"/>Piscine</Link>
   </nav>;
 }

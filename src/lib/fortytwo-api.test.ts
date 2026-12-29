@@ -74,3 +74,27 @@ describe('42 API pagination and limits', () => {
     expect(attempts).toBe(2);
   });
 });
+
+describe('attribute snapshot pagination', () => {
+  it('reuses the paced client and walks complete pages', async () => {
+    const { api, requested } = clientFor(201);
+    const { z } = await import('zod');
+    expect(await api.completeList('quests/common-core/quests_users', z.object({ id: z.number() }), {}, 4)).toHaveLength(201);
+    expect(requested).toEqual([1, 2, 3]);
+  });
+  it('stops at the budget and rejects truncated snapshots', async () => {
+    const { z } = await import('zod');
+    const { api, requested } = clientFor(201);
+    await expect(api.completeList('coalitions_users', z.object({ id: z.number() }), {}, 2)).rejects.toBeInstanceOf(IncompletePopulationError);
+    expect(requested).toEqual([1]);
+    await expect(clientFor(201, true).api.completeList('coalitions_users', z.object({ id: z.number() }), {}, 4)).rejects.toBeInstanceOf(IncompletePopulationError);
+  });
+  it('rejects missing totals, changing totals and duplicate records in cached pages', async () => {
+    const { z } = await import('zod');
+    const { api } = clientFor(1);
+    const schema = z.object({ id: z.number() });
+    await expect(api.completeList('fixture', schema, {}, 4, async () => ({ data: [{ id: 1 }], total: null }))).rejects.toBeInstanceOf(IncompletePopulationError);
+    await expect(api.completeList('fixture', schema, {}, 4, async () => ({ data: [{ id: 1 }, { id: 1 }], total: 2 }))).rejects.toBeInstanceOf(IncompletePopulationError);
+    await expect(api.completeList('fixture', schema, {}, 4, async (page) => ({ data: Array.from({ length: 100 }, (_, id) => ({ id })), total: page === 1 ? 101 : 102 }))).rejects.toBeInstanceOf(IncompletePopulationError);
+  });
+});

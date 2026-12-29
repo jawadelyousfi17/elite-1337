@@ -1,3 +1,6 @@
+import { AcademicStatusBadge } from './student-attributes';
+import type { AcademicAttributes } from '@/lib/academic';
+import type { CoalitionStanding } from '@/lib/coalitions';
 import Link from 'next/link';
 import { Avatar } from '@/components/avatar';
 import { AnonymousAvatar, AnonymousTip } from '@/components/anonymous-tip';
@@ -10,7 +13,7 @@ import { cn } from '@/lib/utils';
 import type { CustomBadge as Badge } from '@/lib/custom-badge-rules';
 
 /** One leaderboard row as plain data, so the server page and the infinite list render it the same way. */
-export type RankRowData = { id: number; login: string; level: number; year: string | null; campus: string; src: string | null; hacker: boolean; badges?: Badge[] }
+export type RankRowData = AcademicAttributes & { coalitions?: CoalitionStanding[]; coalitionKnown?: boolean; id: number; login: string; level: number; year: string | null; campus: string; src: string | null; hacker: boolean; badges?: Badge[] }
   & ({ kind: 'ranked'; rank: number; mine: boolean; alumni: boolean; frozen: boolean; lastSeen?: string; anonymous?: boolean; admission?: 'accepted' | 'not-accepted' } | { kind: 'lost'; blackholedAt: string });
 
 const pastels = ['var(--pastel-1)', 'var(--pastel-2)', 'var(--pastel-3)', 'var(--pastel-4)', 'var(--pastel-5)', 'var(--pastel-6)'];
@@ -41,8 +44,9 @@ export function RankRow({ row }: { row: RankRowData }) {
       <strong><Link href={appHref(row.login)} {...newTab} className="pl-row-link">{row.login}<span className="sr-only"> (opens in a new tab)</span></Link>{ranked && row.alumni && <AlumniBadge/>}{ranked && row.frozen && <FrozenBadge id={row.id} lastSeen={row.lastSeen}/>}{row.hacker && <HackerBadge/>}{row.badges?.map((badge) => <CustomBadge key={badge.label} badge={badge}/>)}{ranked && row.mine && <em>You</em>}</strong>
       <span><b>Level {row.level.toFixed(2)}</b> · {row.year ?? '?'} · {row.campus}</span>
     </span>
+    <AcademicStatusBadge status={row.academicStatus}/>
     <span className="pl-ext" aria-hidden="true"><ArrowUpRight size={12} weight="bold"/></span>
     {ranked && row.admission && <span className={`pp-admission is-${row.admission}`} aria-label={row.admission === 'accepted' ? 'Accepted' : 'Not accepted'} title={row.admission === 'accepted' ? 'Accepted' : 'Not accepted — no Common Core enrollment found'}>{row.admission === 'accepted' ? <Check size={16}/> : <X size={15}/>}</span>}
-    {ranked ? <span className="pl-rank" aria-label={`Rank ${row.rank}`}>{row.rank}</span> : <span className="pl-bh is-lost"><Hourglass size={12}/>{shortDate(row.blackholedAt)}</span>}
+    {ranked ? <span className="pl-rank" aria-label={`Rank ${row.rank} in selected group`}>{row.rank}</span> : <span className="pl-bh is-lost"><Hourglass size={12}/>{shortDate(row.blackholedAt)}</span>}
   </div>;
 }
