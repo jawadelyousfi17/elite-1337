@@ -3,18 +3,18 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
+import { Calculator, ChartNoAxesCombined, Corrections, Trophy, UserRound } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 // Short label: the top bar only fits a word as wide as "Offers"; longer ones push "Me" onto a second line.
-const xp = { href: '/xp', label: 'XP', art: '/assets/navigation/xp.png' };
+const xp = { href: '/xp', label: 'XP', icon: Calculator };
 const shared = [
-  { href: '/leaderboard', label: 'Ranks', art: '/assets/navigation/ranks.png' },
-  { href: '/stats', label: 'Stats', art: '/assets/navigation/stats.png' },
-  { href: '/corrections', label: 'Corrections', art: '/assets/navigation/corrections.png' },
+  { href: '/leaderboard', label: 'Ranks', icon: Trophy },
+  { href: '/stats', label: 'Stats', icon: ChartNoAxesCombined },
+  { href: '/corrections', label: 'Corrections', icon: Corrections },
   xp,
 ];
-const me = { href: '/me', label: 'Me', art: '/assets/navigation/me.png' };
+const me = { href: '/me', label: 'Me', icon: UserRound };
 
 const HIGHLIGHT_CLICKS = 'xp-highlight-clicks', HIGHLIGHT_AFTER_MS = 1000, HIGHLIGHT_UNTIL_CLICKS = 2;
 const highlightClicks = () => { try { return Number(localStorage.getItem(HIGHLIGHT_CLICKS) ?? 0); } catch { return 0; } };
@@ -42,12 +42,12 @@ export function NavLinks({ variant }: { variant: 'top' | 'bottom' }) {
   };
 
   const links = variant === 'bottom' ? [...shared, me] : shared;
-  return <>{links.map(({ href, label, art }) => {
+  return <>{links.map(({ href, label, icon: Icon }) => {
     const active = pathname === href || pathname.startsWith(`${href}/`) || (href === '/leaderboard' && (pathname.startsWith('/students/') || pathname.startsWith('/piscines')));
     const glowing = highlight && href === xp.href && !active;
     return <Link key={href} href={href} className={cn(active && 'is-active', glowing && 'is-new')} aria-current={active ? 'page' : undefined} aria-label={href === xp.href ? 'XP calculator' : undefined} title={href === xp.href ? 'XP calculator' : undefined}
       onClick={(event) => { open(href); if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) setClicked(href); }}>
-      <Image className="nav-art-icon" src={art} alt="" width={28} height={28} sizes="28px" aria-hidden="true"/>
+      {variant === 'bottom' && <Icon size={24} strokeWidth={1.7} fill={active && href === '/leaderboard' ? 'currentColor' : 'none'} aria-hidden="true"/>}
       <span>{label}</span>
       {glowing && <em className="nav-new" aria-label="New feature">New!</em>}
     </Link>;

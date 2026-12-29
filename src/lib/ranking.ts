@@ -1,19 +1,16 @@
-import { academicStatus, matchesAcademic, type AcademicAttributes, type AcademicFilters } from './academic';
-import type { CoalitionStanding } from './coalitions';
 import { commonCoreCohort } from './cohorts';
 import type { ApiCursusUser } from './fortytwo-api';
 import { matchesSearch } from './search';
 import { classifyCommonCore, likelyFrozen, piscineSession, type ExclusionReason } from './classification';
 
-export type StudentRank = AcademicAttributes & {
-  coalitions?: CoalitionStanding[]; coalitionKnown?: boolean;
+export type StudentRank = {
   id: number; login: string; displayName: string | null;
   poolYear: string | null; poolMonth: string | null; commonCoreCohort: string | null;
   level: number; campusIds: number[]; globalRank: number; campusRanks: Record<number, number>;
   photo?: string | null; alumni?: boolean; frozen?: boolean; anonymous?: boolean; hacker?: boolean;
 };
 export type CampusCursusRecords = { campusId: number; records: ApiCursusUser[] };
-export type RankingFilters = AcademicFilters & { campus?: number; cohort?: string; poolYear?: string; poolMonth?: string; q?: string; alumni?: boolean; frozen?: boolean; seen?: ReadonlyMap<number, string | null>; page: number; order?: 'desc' };
+export type RankingFilters = { campus?: number; cohort?: string; poolYear?: string; poolMonth?: string; q?: string; alumni?: boolean; frozen?: boolean; seen?: ReadonlyMap<number, string | null>; page: number; order?: 'desc' };
 const ordered = (items: StudentRank[]) => items.sort((a, b) => b.level - a.level || a.login.localeCompare(b.login) || a.id - b.id);
 
 export function isEligible(record: ApiCursusUser, cursusId: number, excludedUserIds: ReadonlySet<number> = new Set()): boolean {
@@ -39,7 +36,7 @@ export function classifyPopulation(sources: CampusCursusRecords[], cursusId: num
     students.push({
       id, login: record.user.login, displayName: record.user.displayname ?? null,
       ...session, commonCoreCohort: commonCoreCohort(record.begin_at),
-      academicStatus: academicStatus(record.grade), level: record.level!, campusIds: [...group.campuses].sort((a, b) => a - b), globalRank: 0, campusRanks: {},
+      level: record.level!, campusIds: [...group.campuses].sort((a, b) => a - b), globalRank: 0, campusRanks: {},
       photo: record.user.image ?? null, ...(record.user['alumni?'] === true || record.user.alumni === true ? { alumni: true } : {}), ...(likelyFrozen(record) ? { frozen: true } : {}),
     });
   }
@@ -79,8 +76,7 @@ export function selectLeaderboard(students: StudentRank[], filters: RankingFilte
     (!filters.campus || student.campusIds.includes(filters.campus)) &&
     (!filters.cohort || student.commonCoreCohort === filters.cohort) &&
     (!filters.poolYear || student.poolYear === filters.poolYear) &&
-    (!filters.poolMonth || student.poolMonth === filters.poolMonth) &&
-    matchesAcademic(student, filters)
+    (!filters.poolMonth || student.poolMonth === filters.poolMonth)
   ));
   const ranked: (StudentRank & { rank: number })[] = [];
   assignRanks(scope, (student, rank) => { ranked.push({ ...student, rank }); });

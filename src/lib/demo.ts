@@ -12,10 +12,6 @@ const CAMPUSES: ApiCampus[] = [
   { id: 55, name: 'Rabat', city: 'Rabat', country: 'Morocco' },
   { id: 75, name: 'Tetouan', city: 'Tetouan', country: 'Morocco' }
 ];
-const COALITIONS = CAMPUSES.flatMap((campus, index) => [
-  { id: 9001000 + index * 2, name: 'Demo Mint', color: '#235a16', score: 100, rank: 1, total: 2, imageUrl: null, campusId: campus.id },
-  { id: 9001001 + index * 2, name: 'Demo Violet', color: '#b61282', score: 80, rank: 2, total: 2, imageUrl: null, campusId: campus.id },
-]);
 const FIRST = ['Amine', 'Salma', 'Youssef', 'Imane', 'Omar', 'Hajar', 'Mehdi', 'Khadija', 'Anas', 'Meryem', 'Reda', 'Sara', 'Ayoub', 'Nada', 'Zakaria', 'Aya', 'Hamza', 'Lina', 'Ilyas', 'Rania', 'Walid', 'Soukaina', 'Bilal', 'Yasmine', 'Karim', 'Chaima', 'Tarik', 'Oumaima', 'Nabil', 'Ghita'];
 const LAST = ['Alaoui', 'Bennani', 'Chraibi', 'Darif', 'El Idrissi', 'Fassi', 'Gharbi', 'Haddad', 'Idrissi', 'Jabri', 'Kettani', 'Lahlou', 'Mansouri', 'Naciri', 'Ouazzani', 'Qadiri', 'Rifai', 'Sebti', 'Tazi', 'Zniber'];
 const MONTHS = ['january', 'march', 'june', 'july', 'august', 'september', 'october'];
@@ -46,12 +42,11 @@ function build(): { dataset: RankingDataset; seen: Map<number, string> } {
     const frozen = next() < 0.12;
     students.push({
       ...base, poolYear: String(Number(cohort) - 1), poolMonth: pick(MONTHS, next), level: Math.round((frozen ? 1 + next() * 6 : 2 + next() * 14) * 100) / 100,
-      academicStatus: index % 2 ? 'cadet' : 'transcender', commonCore: index % 3 ? 'in-progress' : 'completed', coalitions: index % 5 ? [COALITIONS.find((coalition) => coalition.campusId === campusIds[0] && coalition.rank === (index % 2 + 1))!] : [], coalitionKnown: index % 7 !== 0,
       globalRank: 0, campusRanks: {}, ...(frozen ? { frozen: true } : {}), ...(!frozen && next() < 0.06 ? { alumni: true } : {})
     });
     if (frozen) seen.set(id, new Date(Date.now() - (20 + next() * 500) * day).toISOString());
   }
-  students.push({ id: Number(DEMO_USER.id), login: DEMO_USER.login, displayName: 'Demo Student', poolYear: '2024', poolMonth: 'july', commonCoreCohort: '2024', level: 9.42, campusIds: [21], academicStatus: 'cadet', commonCore: 'completed', coalitions: [COALITIONS[2]], coalitionKnown: true, globalRank: 0, campusRanks: {}, photo: '/demo.png' });
+  students.push({ id: Number(DEMO_USER.id), login: DEMO_USER.login, displayName: 'Demo Student', poolYear: '2024', poolMonth: 'july', commonCoreCohort: '2024', level: 9.42, campusIds: [21], globalRank: 0, campusRanks: {}, photo: '/demo.png' });
   students.sort((a, b) => b.level - a.level || a.login.localeCompare(b.login));
   const rank = (items: StudentRank[], set: (student: StudentRank, place: number) => void) => {
     let previous: number | undefined, place = 0;
@@ -60,7 +55,7 @@ function build(): { dataset: RankingDataset; seen: Map<number, string> } {
   rank(students, (student, place) => { student.globalRank = place; });
   for (const campus of CAMPUSES) rank(students.filter((student) => student.campusIds.includes(campus.id)), (student, place) => { student.campusRanks[campus.id] = place; });
   blackholed.sort((a, b) => Date.parse(b.blackholedAt) - Date.parse(a.blackholedAt));
-  return { dataset: { students, blackholed, coalitions: COALITIONS, acceptedUserIds: [...students, ...blackholed].map((student) => student.id), campuses: CAMPUSES, fetchedAt: new Date().toISOString(), complete: true }, seen };
+  return { dataset: { students, blackholed, acceptedUserIds: [...students, ...blackholed].map((student) => student.id), campuses: CAMPUSES, fetchedAt: new Date().toISOString(), complete: true }, seen };
 }
 let cached: ReturnType<typeof build> | undefined;
 const demo = () => (cached ??= build());
