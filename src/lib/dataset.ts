@@ -1,5 +1,3 @@
-import { academicStatus, type AcademicAttributes } from './academic';
-import type { CoalitionStanding } from './coalitions';
 import { unstable_cache } from 'next/cache';
 import { singleFlight } from './single-flight';
 import { campusIds, cursusId, excludedUserIds } from './config';
@@ -10,8 +8,8 @@ import { maskAnonymous } from './anonymous';
 import { demoDataset, isDemo } from './demo';
 import { userControlSets } from './user-controls';
 
-export type BlackholedStudent = AcademicAttributes & { coalitions?: CoalitionStanding[]; coalitionKnown?: boolean; id: number; login: string; displayName: string | null; level: number; campusIds: number[]; commonCoreCohort: string | null; blackholedAt: string; photo: string | null; anonymous?: boolean; hacker?: boolean };
-export type RankingDataset = { coalitions?: CoalitionStanding[]; students: StudentRank[]; blackholed: BlackholedStudent[]; acceptedUserIds: number[]; campuses: ApiCampus[]; fetchedAt: string; complete: true };
+export type BlackholedStudent = { id: number; login: string; displayName: string | null; level: number; campusIds: number[]; commonCoreCohort: string | null; blackholedAt: string; photo: string | null; anonymous?: boolean; hacker?: boolean };
+export type RankingDataset = { students: StudentRank[]; blackholed: BlackholedStudent[]; acceptedUserIds: number[]; campuses: ApiCampus[]; fetchedAt: string; complete: true };
 
 export function collectBlackholed(sources: { campusId: number; records: ApiCursusUser[] }[], curriculum: number, ranked: ReadonlySet<number>, now = Date.now()): BlackholedStudent[] {
   const found = new Map<number, BlackholedStudent>();
@@ -22,7 +20,7 @@ export function collectBlackholed(sources: { campusId: number; records: ApiCursu
     if (!record.end_at || Date.parse(record.end_at) > now) continue;
     const previous = found.get(user.id);
     if (previous) { if (!previous.campusIds.includes(campusId)) previous.campusIds.push(campusId); if (Date.parse(previous.blackholedAt) >= at) continue; }
-    found.set(user.id, { academicStatus: academicStatus(record.grade), id: user.id, login: user.login, displayName: user.displayname ?? null, level: record.level ?? 0, campusIds: previous?.campusIds ?? [campusId], commonCoreCohort: commonCoreCohort(record.begin_at), blackholedAt: record.blackholed_at!, photo: user.image ?? null });
+    found.set(user.id, { id: user.id, login: user.login, displayName: user.displayname ?? null, level: record.level ?? 0, campusIds: previous?.campusIds ?? [campusId], commonCoreCohort: commonCoreCohort(record.begin_at), blackholedAt: record.blackholed_at!, photo: user.image ?? null });
   }
   return [...found.values()].sort((a, b) => Date.parse(b.blackholedAt) - Date.parse(a.blackholedAt) || a.login.localeCompare(b.login));
 }

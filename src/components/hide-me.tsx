@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { Dialog } from 'radix-ui';
-import { Check, X } from '@/components/icons';
+import { X } from '@/components/icons';
 import { sendHideRequest } from '@/components/hide-me-actions';
 import { MIN_REASON, MAX_REASON } from '@/lib/hide-request-rules';
 import { CONTACT_DISCORD, CONTACT_EMAIL } from '@/lib/site';
@@ -97,10 +97,10 @@ export function HideMe() {
           <Dialog.Title className="sv-title">Are you sure?</Dialog.Title>
           <p className="sv-lead" id="hm-lead">This is what happens once your profile is removed:</p>
           <ul className="hm-rules">
-            <li><Check size={16} aria-hidden="true"/><span>You are replaced by an anonymous profile in the app, with no level and no other information.</span></li>
-            <li><Check size={16} aria-hidden="true"/><span>You won&apos;t see yourself on Elite 1337 anymore.</span></li>
-            <li><Check size={16} aria-hidden="true"/><span>You won&apos;t be able to access the app anymore.</span></li>
-            <li><Check size={16} aria-hidden="true"/><span>Changed your mind? Contact the admin: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or Discord <b>{CONTACT_DISCORD}</b>.</span></li>
+            <li><span aria-hidden="true">✅</span><span>You are replaced by an anonymous profile in the app, with no level and no other information.</span></li>
+            <li><span aria-hidden="true">✅</span><span>You won&apos;t see yourself on Elite 1337 anymore.</span></li>
+            <li><span aria-hidden="true">✅</span><span>You won&apos;t be able to access the app anymore.</span></li>
+            <li><span aria-hidden="true">✅</span><span>Changed your mind? Contact the admin: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or Discord <b>{CONTACT_DISCORD}</b>.</span></li>
           </ul>
           <div className="sv-actions hm-actions">
             <button type="button" className="sv-secondary" onClick={send} disabled={sending}>{sending ? <span role="status">Sending…</span> : 'Yes'}</button>

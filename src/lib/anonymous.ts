@@ -15,5 +15,5 @@ export const isAnonymized = (login: string | null | undefined, hidden = anonymiz
 export function maskAnonymous<T extends { id: number; login: string; displayName: string | null; photo?: string | null }>(items: T[], hidden = anonymizedLogins()): (T & { anonymous?: true })[] {
   if (!hidden.size) return items;
   let next = 0;
-  return items.map((item) => hidden.has(item.login.toLowerCase()) ? { ...item, id: -(++next), login: 'Anonymous', displayName: null, photo: null, academicStatus: 'unknown' as const, commonCore: 'unknown' as const, coalitions: [], coalitionKnown: false, anonymous: true as const } : item);
+  return items.map((item) => hidden.has(item.login.toLowerCase()) ? { ...item, id: -(++next), login: 'Anonymous', displayName: null, photo: null, anonymous: true as const } : item);
 }

@@ -531,22 +531,6 @@ html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button:hover{background:
 html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button.is-on{background:#d9f7fa!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-note{background:var(--tw-card)!important}
 html[data-tw-surface]:not(:has(.landing)) .on-card{background:var(--tw-raise)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl-attribute{background:var(--tw-card)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl-coalition-logo{background:var(--pl-coalition-color,#333)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl-academic-status{background:linear-gradient(145deg,rgba(var(--pl-status-tint),.18),rgba(var(--pl-status-tint),.06))!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-row{background:linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.035))!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-row .pl-attribute{background:rgba(255,255,255,.045)!important}
-@media (hover:hover){html[data-tw-surface]:not(:has(.landing)) .pl .pl-row:hover{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important}}
-html[data-tw-surface]:not(:has(.landing)) .pl :is(.pl-searchbar,.pl-filter-btn,.pl-panel,.pp-switch,.pl-reverse,.pl-chip,.pl-token,.pl-token-reset,.pl-searchbar-clear,.pl-panel-close,.scroll-row-btn,.pl-more-retry,.pl-top){background:var(--pl-glass-fill)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pp-switch .fa-tab{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pp-switch .fa-tab.is-picked,html[data-tw-surface]:not(:has(.landing)) .pl .pl-chip[data-active],html[data-tw-surface]:not(:has(.landing)) .pl .pl-reverse.is-on,html[data-tw-surface]:not(:has(.landing)) .pl .pl-token{background:var(--pl-glass-picked)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-searchbar-go{background:var(--pl-glass-picked)!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-panel{background:linear-gradient(145deg,rgba(38,38,38,.94),rgba(20,20,20,.92))!important}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-more:empty{background:transparent!important}
-@media (hover:hover){html[data-tw-surface]:not(:has(.landing)) .pl :is(.pl-chip,.pl-reverse,.pl-filter-btn,.pl-token-reset,.pl-searchbar-go,.pl-panel-close,.scroll-row-btn):hover{background:var(--pl-glass-picked)!important}}
-html[data-tw-surface]:not(:has(.landing)) .pl .pl-groups{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .sv-dialog svg.fb-art{background:var(--ui-glass-fill)!important}
-@media (hover:hover){html[data-tw-surface]:not(:has(.landing)) .pl .pp-switch .fa-tab:not(.is-picked):hover{background:var(--pl-glass-picked)!important}}
 html[data-tw-accent] .pl-dot-mint{background:var(--tw-accent)!important}
 html[data-tw-accent] .pl-dot-mint-sm{background:var(--tw-accent)!important}
 html[data-tw-accent] .st-card h2 svg{color:var(--tw-accent)!important}
@@ -940,15 +924,6 @@ html[data-tw-radius] .ap-status button{border-radius:var(--tw-pill,999px)!import
 html[data-tw-radius] .ap-role-pick button{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ap-note{border-radius:calc(14px * var(--tw-r))!important}
 html[data-tw-radius] .on-card{border-radius:calc(14px * var(--tw-r))!important}
-html[data-tw-radius] .pl-attribute{border-radius:calc(7px * var(--tw-r))!important}
-html[data-tw-radius] .pl-coalition-logo{border-radius:4px!important}
-html[data-tw-radius] .pl-academic-status{border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .pl .pl-row{border-radius:calc(30px * var(--tw-r))!important}
-html[data-tw-radius] .pl :is(.pl-chip,.pl-token,.pl-token-reset,.pl-reverse,.pl-more-retry){border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .pl :is(.pl-searchbar,.pl-panel,.pp-switch){border-radius:calc(28px * var(--tw-r))!important}
-html[data-tw-radius] .pl .pp-switch .fa-tab{border-radius:var(--tw-pill,999px)!important}
-html[data-tw-radius] .pl .pl-groups{border-radius:0!important}
-html[data-tw-radius] .sv-dialog svg.fb-art{border-radius:calc(20px * var(--tw-r))!important}
 html[data-tw-radius] :is([data-slot=button],[data-slot=badge]).rounded-full{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-light]:not(:has(.landing)){color-scheme:light;--text:#141414;--foreground:#141414;--muted:#6a6a6a;--muted-foreground:#6a6a6a;--popover-foreground:#141414}
 html[data-tw-light]:not(:has(.landing)) body{color:#141414}
@@ -1495,7 +1470,6 @@ html[data-tw-light]:not(:has(.landing)) .on-card{background:#ecece9!important}
 html[data-tw-light]:not(:has(.landing)) .on-details > span{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .on-details p{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .on-details strong{color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .pl-attribute{background:#ffffff!important;color:#3d3d3d!important}
 html:not([data-tw-light]):not(:has(.landing)){--primary:#a7d8b1!important;--ring:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)){--mint:#a7d8b1!important;--lilac:#c9a3d6!important;--green:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .avatar{background:#cdaed8!important}
@@ -1690,12 +1664,6 @@ html:not([data-tw-light]):not(:has(.landing)) .ap-card.is-rejected{box-shadow:in
 html:not([data-tw-light]):not(:has(.landing)) .ap-status button.is-interviewing.is-on{background:#dccd92!important}
 html:not([data-tw-light]):not(:has(.landing)) .ap-status button.is-rejected.is-on{background:#d9767b!important}
 html:not([data-tw-light]):not(:has(.landing)) .ap-role-pick button.is-on{background:#a9d1d6!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl-academic-status.is-transcender{--pl-status-ink:#c9a3d6!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl :is(.pl-chip,.pl-token).is-lilac{--pl-control-accent:#cdaed8!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl :is(.pl-chip,.pl-token).is-yellow{--pl-control-accent:#dccd92!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl :is(.pl-chip,.pl-token).is-cyan{--pl-control-accent:#a9d1d6!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl :is(.pl-chip,.pl-token).is-red{--pl-control-accent:#d9767b!important}
-html:not([data-tw-light]):not(:has(.landing)) .pl .pp-switch .fa-tab.is-piscine{--pl-control-accent:#a9d1d6!important}
 /* Pale red reads poorly on white; use a deeper red for return figures. */
 html[data-tw-light]:not(:has(.landing)) :is(.st-returns-lead strong,.st-correctors-score strong,.st-rbars-avg em){color:#c92a3a!important}
 html[data-tw-light]:not(:has(.landing)) .st-correctors-list li+li{border-top-color:#0000000f!important}
