@@ -1,12 +1,8 @@
 import { z } from 'zod';
 
-const badgeIcon = z.enum(['star', 'trophy', 'shield', 'heart']);
-export const BADGE_ICONS: Record<z.infer<typeof badgeIcon>, string> = {
-  star: 'Star',
-  trophy: 'Trophy',
-  shield: 'Shield',
-  heart: 'Heart',
-};
+import glyphs from './badge-glyphs.json';
+
+const badgeIcon = z.string().refine(value => Object.hasOwn(glyphs, value), 'Unknown Font Awesome icon');
 
 const login = z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{2,40}$/);
 

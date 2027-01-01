@@ -1,6 +1,9 @@
+import { onlineCampuses } from '@/lib/online-campuses';
+import { demoDataset, isDemo } from '@/lib/demo';
+import { PreviewBar, type PreviewParams } from '../preview';
 import { notFound } from 'next/navigation';
-import { Avatar } from '@/components/avatar';
-import { ArrowUpRight } from '@/components/icons';
+import { StudentList } from './student-list';
+import { Waves } from '@/components/icons';
 import { intraPhotoUrl } from '@/lib/avatars/intra-photo';
 import { loadRankingDataset } from '@/lib/dataset';
 import { fillOnlineProfiles } from '@/lib/online-user-profiles';
@@ -15,25 +18,46 @@ export const metadata = { title: 'Online users', robots: { index: false, follow:
 export const dynamic = 'force-dynamic';
 
 /** Admin-only presence shows the latest page without keeping a browsing history. */
-export default async function OnlinePage() {
+export default async function OnlinePage({ searchParams }: { searchParams: Promise<PreviewParams> }) {
   const user = await requireStudent();
   if (!await isAccessAdmin(user.login)) notFound();
-  const active = await withTimeout(onlineUsers(), 2500, null);
-  const needsProfiles = active?.some((student) => !student.photo || !student.name || student.name === student.login);
-  const ranking = needsProfiles ? await withTimeout(loadRankingDataset(), 1500, { status: 'unavailable' } as const) : null;
-  const users = active && ranking?.status === 'ready' ? fillOnlineProfiles(active, [...ranking.data.students, ...ranking.data.blackholed]) : active;
-  return <main className="shell of fa on">
-    <header className="of-head"><div><h1>Online users</h1><p>Signed-in students active in the last 2 minutes · Refreshes every 30 seconds</p></div></header>
-    <AdminTabs current="/admin/online"/>
-    <OnlineRefresh/>
-    <section className="st-card" aria-labelledby="on-title">
-      <header><h2 id="on-title">Online now</h2>{users && <span className="st-note-chip">{users.length}{users.length === 300 ? '+' : ''} students</span>}</header>
-      {users === null ? <p className="fa-empty">Online users are temporarily unavailable.</p> : !users.length ? <p className="fa-empty">No students online right now.</p> : <div className="on-grid">{users.map((student) => <article key={student.id} className="on-card">
-        <Avatar login={student.login} name={student.name} src={intraPhotoUrl(Number(student.id), student.photo)} size={48}/>
-        <div className="on-details"><h3>{student.name || student.login}</h3><span>@{student.login}</span><p>Visiting <strong>{student.path}</strong></p></div>
-        <a className="pl-chip on-intra" href={`https://profile.intra.42.fr/users/${encodeURIComponent(student.login)}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${student.login} on Intra`}>Intra <ArrowUpRight size={14}/></a>
-      </article>)}</div>}
-    </section>
-    <p className="ao-foot">Only visible tabs report activity. Page names exclude search terms and student profile identities. Missing profile details use the shared student rankings when available.</p>
-  </main>;
+  const preview = isDemo() || (await searchParams).preview === '1';
+  const live = preview ? null : await withTimeout(onlineUsers(), 2500, null);
+  const sample = live === null;
+  const demo = sample ? demoDataset() : null;
+  const active = live ?? (demo?.students ?? []).slice(0, 100).map(({ id, login, displayName }, index) => ({
+    id: String(id), login, name: displayName,
+    photo: null, path: ['/ranks', '/stats', '/xp', '/me', '/corrections'][index % 5], seenAt: new Date().toISOString(),
+  }));
+  const ranking = !sample && active.length ? await withTimeout(loadRankingDataset(), 1500, { status: 'unavailable' } as const) : null;
+  const dataset = demo ?? (ranking?.status === 'ready' ? ranking.data : null);
+  const profiles = dataset ? [...dataset.students, ...dataset.blackholed] : [];
+  const users = sample ? active : fillOnlineProfiles(active, profiles);
+  const groups = onlineCampuses(users, profiles, dataset?.campuses ?? []);
+  const campuses = groups.filter(group => group.ranked);
+  const leaders = campuses.filter(group => group.students.length === campuses[0].students.length);
+  const topCount = leaders[0]?.students.length ?? 0;
+  return <div className="shell ad-layout">
+    <AdminTabs preview={preview} current="/admin/online"/>
+    <main className="of fa on">
+      <PreviewBar sample={sample} path="/admin/online"/>
+      {!sample && <OnlineRefresh/>}
+      <section className="on-overview" aria-label="Campus activity">
+        <div className="on-total"><span className="ad-tile" data-tone="blue"><Waves size={17}/></span>
+          <div><strong>{users.length}{users.length === 300 ? '+' : ''}</strong><span>{sample ? 'Sample sessions' : 'Online now'}</span></div>
+        </div>
+        <div className="on-leader">
+          <small>{leaders.length > 1 ? 'Tied for most active' : 'Most active campus'}</small>
+          <strong>{leaders.map(group => group.name).join(' · ') || 'No campus data'}</strong>
+          {topCount > 0 && <span>{topCount} online{leaders.length > 1 ? ' each' : ''} · {Math.round(100 * topCount / users.length)}% of sessions{leaders.length > 1 ? ' each' : ''}</span>}
+        </div>
+      </section>
+      <StudentList sample={sample} campuses={groups.map(group => ({ key: group.key, name: group.name, count: group.students.length }))}
+        students={groups.flatMap(group => group.students.map(student => ({
+          login: student.login, name: student.name, path: student.path, campus: group.key,
+          photo: sample ? null : intraPhotoUrl(Number(student.id), student.photo),
+        })))}/>
+      <p className="ao-foot">Activity covers the last two minutes, up to 300 students. Only students with a single known campus count toward the lead.</p>
+      </main>
+  </div>;
 }

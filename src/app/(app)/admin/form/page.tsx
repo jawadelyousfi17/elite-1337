@@ -1,3 +1,5 @@
+import { isDemo } from '@/lib/demo';
+import { PreviewBar, sampleStudents, type PreviewParams } from '../preview';
 import { notFound } from 'next/navigation';
 import { requireStudent } from '@/lib/guard';
 import { isAccessAdmin } from '@/lib/user-controls';
@@ -8,12 +10,16 @@ export const metadata = { title: 'Wedesign form', robots: { index: false, follow
 export const dynamic = 'force-dynamic';
 
 /** Wedesign applications review: the admin imports the Tally CSV; statuses and roles stay in their own browser. */
-export default async function FormAdminPage() {
+export default async function FormAdminPage({ searchParams }: { searchParams: Promise<PreviewParams> }) {
   const user = await requireStudent();
   if (!await isAccessAdmin(user.login)) notFound();
-  return <main className="shell of fa ap">
-    <header className="of-head"><div><h1>Wedesign form</h1><p>Import the Tally export, then mark each applicant and give them roles. Everything stays in this browser.</p></div></header>
-    <AdminTabs current="/admin/form"/>
-    <ApplicantsBoard/>
-  </main>;
+  const preview = isDemo() || (await searchParams).preview === '1';
+  return <div className="shell ad-layout">
+    <AdminTabs preview={preview} current="/admin/form"/>
+    <main className="of fa ap">
+      <PreviewBar sample={preview} path="/admin/form"/>
+      {preview && <p className="ad-hint">Try changing roles, notes or statuses. Preview edits reset when you leave.</p>}
+      <ApplicantsBoard key={preview ? 'preview' : 'live'} sample={preview ? sampleStudents() : undefined}/>
+      </main>
+  </div>;
 }

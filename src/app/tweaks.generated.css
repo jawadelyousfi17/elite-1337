@@ -329,7 +329,7 @@ html[data-tw-surface]:not(:has(.landing)) .instant-bar span{background:linear-gr
 html[data-tw-surface]:not(:has(.landing)) .fb-pill:hover{background:var(--tw-hover)!important}
 html[data-tw-surface]:not(:has(.landing)) .fb-field textarea{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .fa-filter{background:var(--tw-card)!important}
-html[data-tw-surface]:not(:has(.landing)) .fa-filter:hover{background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .fa-filter:hover{background:var(--tw-raise)!important}}
 html[data-tw-surface]:not(:has(.landing)) .fa-filter.is-picked{background:#cafbd2!important}
 html[data-tw-surface]:not(:has(.landing)) .fa-item{background:var(--tw-card)!important}
 html[data-tw-surface]:not(:has(.landing)) .fa-kind{background:#cafbd2!important}
@@ -339,7 +339,7 @@ html[data-tw-surface]:not(:has(.landing)) .ac-notice{background:#cafbd20d!import
 html[data-tw-surface]:not(:has(.landing)) .ac-notice.is-self,html[data-tw-surface]:not(:has(.landing)) .ac-notice.is-invalid,html[data-tw-surface]:not(:has(.landing)) .ac-notice.is-unavailable{background:#ff8a8f0d!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-add{background:var(--tw-card)!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-add input{background:var(--tw-raise)!important}
-html[data-tw-surface]:not(:has(.landing)) .ac-add button{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .ac-add>button{background:#cafbd2!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-table-wrap{background:var(--tw-card)!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-toggle{background:none!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-toggle i{background:#333!important}
@@ -347,7 +347,7 @@ html[data-tw-surface]:not(:has(.landing)) .ac-toggle i::after{background:#999!im
 html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i{background:#376244!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-toggle[data-on] i::after{background:#cafbd2!important}
 html[data-tw-surface]:not(:has(.landing)) .ac-remove{background:#ff8a8f12!important}
-html[data-tw-surface]:not(:has(.landing)) .ac-remove:hover{background:#ff8a8f22!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ac-remove:hover:not(:disabled){background:#ff8a8f22!important}}
 html[data-tw-surface]:not(:has(.landing)) .ac-request-badge{background:#ff8a8f1a!important}
 html[data-tw-surface]:not(:has(.landing)) .cb-form input,html[data-tw-surface]:not(:has(.landing)) .cb-form select{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .hm-icon{background:#edc5f9!important}
@@ -505,10 +505,10 @@ html[data-tw-surface]:not(:has(.landing)) .gh-field input{background:var(--tw-ra
 html[data-tw-surface]:not(:has(.landing)) .gh-empty{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-search input{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-import{background:var(--tw-raise)!important}
-html[data-tw-surface]:not(:has(.landing)) .ap-import:hover{background:var(--tw-hover)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ap-import:hover{background:var(--tw-hover)!important}}
 html[data-tw-surface]:not(:has(.landing)) .ap-import.is-main{background:var(--mint)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-import.is-quiet{background:transparent!important}
-html[data-tw-surface]:not(:has(.landing)) .ap-import.is-quiet:hover{background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ap-import.is-quiet:hover{background:var(--tw-raise)!important}}
 html[data-tw-surface]:not(:has(.landing)) .ap-role-tag{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-role-tag button{background:var(--tw-hover)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-role-add{background:var(--tw-card)!important}
@@ -517,7 +517,7 @@ html[data-tw-surface]:not(:has(.landing)) .ap-role-add button{background:var(--m
 html[data-tw-surface]:not(:has(.landing)) .ap-role-add button:disabled{background:var(--tw-hover)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-card{background:var(--tw-raise)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-wa{background:var(--tw-card)!important}
-html[data-tw-surface]:not(:has(.landing)) .ap-wa:hover{background:var(--tw-hover)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ap-wa:hover{background:var(--tw-hover)!important}}
 html[data-tw-surface]:not(:has(.landing)) .ap-facts span{background:var(--tw-card)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-interests span{background:var(--pastel-1)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-status{background:var(--tw-card)!important}
@@ -527,10 +527,66 @@ html[data-tw-surface]:not(:has(.landing)) .ap-status button.is-interviewing.is-o
 html[data-tw-surface]:not(:has(.landing)) .ap-status button.is-done.is-on{background:var(--mint)!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-status button.is-rejected.is-on{background:#ff8a8f!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button{background:var(--tw-card)!important}
-html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button:hover{background:var(--tw-hover)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button:hover{background:var(--tw-hover)!important}}
 html[data-tw-surface]:not(:has(.landing)) .ap-role-pick button.is-on{background:#d9f7fa!important}
 html[data-tw-surface]:not(:has(.landing)) .ap-note{background:var(--tw-card)!important}
-html[data-tw-surface]:not(:has(.landing)) .on-card{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-nav{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-links .pl-chip:not([data-active]){background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ad-links .pl-chip:not([data-active]):hover{background:#303030!important}}
+html[data-tw-surface]:not(:has(.landing)) .ad-tile{background:var(--tile)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-links [aria-current] .ad-tile,html[data-tw-surface]:not(:has(.landing)) .ad-nav label .ad-tile{background:#00000012!important}
+@media (max-width:960px){html[data-tw-surface]:not(:has(.landing)) .ad-nav label{background:#cafbd2!important}}
+html[data-tw-surface]:not(:has(.landing)) #ad-results:not([hidden]){background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) #ad-results [aria-selected=true]{background:#333!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) #ad-results [role=option]:hover{background:#333!important}}
+html[data-tw-surface]:not(:has(.landing)) .cb-edit form>button{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .cb-find input{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .cb-grid button{background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .cb-grid button:hover{background:#303030!important}}
+html[data-tw-surface]:not(:has(.landing)) .cb-grid button[aria-pressed=true]{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .cb-preview{background:#101010!important}
+html[data-tw-surface]:not(:has(.landing)) .as-status strong,html[data-tw-surface]:not(:has(.landing)) .as-status a,html[data-tw-surface]:not(:has(.landing)) .as-status .as-online{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .as-status strong{background:#fff0b5!important}
+html[data-tw-surface]:not(:has(.landing)) .as .st-seg a[aria-current]{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .as .st-kpi{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .fa-filters{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .fa-filter.is-picked{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .fa-bottom button{background:#252525!important}
+html[data-tw-surface]:not(:has(.landing)) .fa-bottom .fa-delete{background:#ff8a8f14!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .fa-bottom .fa-delete:hover{background:#ff8a8f29!important}}
+html[data-tw-surface]:not(:has(.landing)) .on-total,html[data-tw-surface]:not(:has(.landing)) .on-leader{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .on-roster{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .on-tools label{background:#242424!important}
+html[data-tw-surface]:not(:has(.landing)) .on-tools input{background:none!important}
+html[data-tw-surface]:not(:has(.landing)) .on-filters button,html[data-tw-surface]:not(:has(.landing)) .on-pager button{background:#242424!important}
+html[data-tw-surface]:not(:has(.landing)) .on-filters button[aria-pressed=true]{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .on-columns{background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .on-rows .on-line:hover{background:#ffffff05!important}}
+html[data-tw-surface]:not(:has(.landing)) .on-route{background:#242424!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout main :is(.st-card,.st-kpi,.fa-item,.ap-card,.ex-group,.ex-kpis>div,.ac-add,.ac-table-wrap,.ex-table-wrap,.on-total,.on-leader,.on-roster){background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .ex-table th{background:#1e1e1e!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .ac-toggle i{background:#393939!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .ac-toggle i::after{background:#fff!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .ac-toggle[data-on] i{background:#26995d!important}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .cb-edit[open] form{background:var(--tw-raise)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ad-layout :is(.fa-filter:not(.is-picked),.on-filters button[aria-pressed=false],.on-pager button:enabled,.cb-edit summary,.as-status a,.ap-role-pick button:not(.is-on)):hover{background:#303030!important}}
+html[data-tw-surface]:not(:has(.landing)) .ad-layout .ex-table tbody tr{background:var(--tw-card)!important}
+@media (max-width:1023px),(pointer:coarse),(hover:none){html[data-tw-surface]:not(:has(.landing)) .ib-touch{background:var(--tw-raise)!important}}
+html[data-tw-surface]:not(:has(.landing)) .ib-count{background:#e93243!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-toolbar button,html[data-tw-surface]:not(:has(.landing)) .ib-back,html[data-tw-surface]:not(:has(.landing)) .ib-entry{background:transparent!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-toolbar button{background:#242424!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-entry{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-state i{background:#ff525c!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ib-entry:hover,html[data-tw-surface]:not(:has(.landing)) .ib-toolbar button:hover{background:#303030!important}}
+html[data-tw-surface]:not(:has(.landing)) .ib-compose textarea{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-submit button:not(.ib-revise){background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-history{background:var(--tw-card)!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-audience{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-audience button{background:transparent!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-audience button[aria-pressed=true]{background:#cafbd2!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-compose .ib-review{background:var(--tw-raise)!important}
+html[data-tw-surface]:not(:has(.landing)) .ib-submit .ib-revise{background:#252525!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-surface]:not(:has(.landing)) .ib-audience button[aria-pressed=false]:hover,html[data-tw-surface]:not(:has(.landing)) .ib-submit .ib-revise:hover{background:#303030!important}}
 html[data-tw-accent] .pl-dot-mint{background:var(--tw-accent)!important}
 html[data-tw-accent] .pl-dot-mint-sm{background:var(--tw-accent)!important}
 html[data-tw-accent] .st-card h2 svg{color:var(--tw-accent)!important}
@@ -549,9 +605,9 @@ html[data-tw-accent] .pr-seats em{background:var(--tw-accent)!important}
 html[data-tw-accent] .race-sound[aria-pressed=true]{color:var(--tw-accent)!important}
 html[data-tw-accent] .legal-body a{color:var(--tw-accent)!important}
 html[data-tw-accent] .fa-filter.is-picked{background:var(--tw-accent)!important}
-html[data-tw-accent] .fa-meta a:hover{color:var(--tw-accent)!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-accent] .fa-meta a:hover{color:var(--tw-accent)!important}}
 html[data-tw-accent] .fa-kind{background:var(--tw-accent)!important}
-html[data-tw-accent] .ac-add button{background:var(--tw-accent)!important}
+html[data-tw-accent] .ac-add>button{background:var(--tw-accent)!important}
 html[data-tw-accent] .ac-toggle[data-on]{color:var(--tw-accent)!important}
 html[data-tw-accent] .ac-toggle[data-on] i::after{background:var(--tw-accent)!important}
 html[data-tw-accent] .hk-contact.is-mail{background:var(--tw-accent)!important}
@@ -577,6 +633,16 @@ html[data-tw-accent] .ann-cta{background:var(--tw-accent)!important}
 html[data-tw-accent] .xp-viewing b{color:var(--tw-accent)!important}
 html[data-tw-accent] .pp-summary>div.is-accepted{background:var(--tw-accent)!important}
 html[data-tw-accent] .pp-admission.is-accepted{background:var(--tw-accent)!important}
+@media (max-width:960px){html[data-tw-accent] .ad-nav label{background:var(--tw-accent)!important}}
+html[data-tw-accent] .cb-edit form>button{background:var(--tw-accent)!important}
+html[data-tw-accent] .cb-grid button[aria-pressed=true]{background:var(--tw-accent)!important}
+html[data-tw-accent] .as .st-seg a[aria-current]{background:var(--tw-accent)!important}
+html[data-tw-accent] .ad-layout .fa-filter.is-picked{background:var(--tw-accent)!important}
+html[data-tw-accent] .on-filters button[aria-pressed=true]{background:var(--tw-accent)!important}
+html[data-tw-accent] .ib-back{color:var(--tw-accent)!important}
+html[data-tw-accent] .ib-submit button:not(.ib-revise){background:var(--tw-accent)!important}
+html[data-tw-accent] .ib-audience button[aria-pressed=true]{background:var(--tw-accent)!important}
+html[data-tw-accent] .ib-announcement{color:var(--tw-accent)!important}
 html[data-tw-radius] .panel{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .btn{border-radius:calc(10px * var(--tw-r))!important}
 html[data-tw-radius] .input{border-radius:calc(10px * var(--tw-r))!important}
@@ -808,7 +874,7 @@ html[data-tw-radius] .fa-kind{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ac-notice{border-radius:calc(12px * var(--tw-r))!important}
 html[data-tw-radius] .ac-add{border-radius:calc(16px * var(--tw-r))!important}
 html[data-tw-radius] .ac-add input{border-radius:calc(11px * var(--tw-r))!important}
-html[data-tw-radius] .ac-add button{border-radius:calc(11px * var(--tw-r))!important}
+html[data-tw-radius] .ac-add>button{border-radius:calc(11px * var(--tw-r))!important}
 html[data-tw-radius] .ac-table-wrap{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ac-toggle i{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ac-toggle i::after{border-radius:50%!important}
@@ -829,7 +895,6 @@ html[data-tw-radius] .pl-more-dots i{border-radius:50%!important}
 html[data-tw-radius] .pl-more-retry{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tabs{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .fa-tab{border-radius:var(--tw-pill,999px)!important}
-@media (max-width:700px){html[data-tw-radius] .fa-admin-tabs{border-radius:calc(18px * var(--tw-r))!important}}
 html[data-tw-radius] .ex-kpis>div{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-group{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] .ex-bar{border-radius:var(--tw-pill,999px)!important}
@@ -923,7 +988,58 @@ html[data-tw-radius] .ap-status{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ap-status button{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ap-role-pick button{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-radius] .ap-note{border-radius:calc(14px * var(--tw-r))!important}
-html[data-tw-radius] .on-card{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .ad-nav{border-radius:calc(24px * var(--tw-r))!important}
+html[data-tw-radius] .ad-links .pl-chip{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .ad-tile{border-radius:calc(10px * var(--tw-r))!important}
+@media (max-width:960px){html[data-tw-radius] .ad-nav{border-radius:calc(22px * var(--tw-r))!important}}
+@media (max-width:960px){html[data-tw-radius] .ad-nav label{border-radius:calc(16px * var(--tw-r))!important}}
+html[data-tw-radius] #ad-results:not([hidden]){border-radius:calc(18px * var(--tw-r))!important}
+html[data-tw-radius] #ad-results [role=option]{border-radius:calc(13px * var(--tw-r))!important}
+html[data-tw-radius] .cb-form{border-radius:calc(24px * var(--tw-r))!important}
+html[data-tw-radius] .cb-colors button,html[data-tw-radius] .cb-colors input[type=color]{border-radius:50%!important}
+html[data-tw-radius] .cb-colors input[type=color]{border-radius:calc(10px * var(--tw-r))!important}
+html[data-tw-radius] .cb-edit form>button{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .cb-find input{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .cb-grid button{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .cb-preview{border-radius:calc(20px * var(--tw-r))!important}
+html[data-tw-radius] .as-status strong,html[data-tw-radius] .as-status a,html[data-tw-radius] .as-status .as-online{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .as .st-seg{border-radius:calc(19px * var(--tw-r))!important}
+html[data-tw-radius] .as .st-seg a{border-radius:calc(15px * var(--tw-r))!important}
+html[data-tw-radius] .as .st-kpi{border-radius:calc(22px * var(--tw-r))!important}
+html[data-tw-radius] .as .st-card{border-radius:calc(24px * var(--tw-r))!important}
+html[data-tw-radius] .as .as-page-track,html[data-tw-radius] .as .as-page-track em,html[data-tw-radius] .as .as-stack{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .ad-layout .fa-filters{border-radius:calc(20px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .fa-filter{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout :is(.fa-item,.ap-card,.ex-group,.ac-add,.ac-table-wrap,.ex-table-wrap,.ex-kpis>div){border-radius:calc(22px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .ac-remove{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .ex-bar{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .ad-layout .ap-search input,html[data-tw-radius] .ad-layout .ap-note{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .ap-status button,html[data-tw-radius] .ad-layout .ap-role-pick button{border-radius:calc(13px * var(--tw-r))!important}
+html[data-tw-radius] .fa-bottom button{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .on-total,html[data-tw-radius] .on-leader{border-radius:calc(22px * var(--tw-r))!important}
+html[data-tw-radius] .on-roster{border-radius:calc(23px * var(--tw-r))!important}
+html[data-tw-radius] .on-tools label{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .on-filters button,html[data-tw-radius] .on-pager button{border-radius:calc(15px * var(--tw-r))!important}
+html[data-tw-radius] .on-route{border-radius:calc(12px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout main :is(.st-card,.st-kpi,.fa-item,.ap-card,.ex-group,.ex-kpis>div,.ac-add,.ac-table-wrap,.ex-table-wrap,.on-total,.on-leader,.on-roster){border-radius:var(--ad-edge)!important}
+html[data-tw-radius] .ad-layout .ad-preview :is(a,strong),html[data-tw-radius] .ad-layout .as-status a{border-radius:var(--ad-control)!important}
+html[data-tw-radius] .ad-layout :is(.ac-add input:not([type=color]),.ac-add select,.cb-find input,.ap-search input,.ap-import,.ac-add>button,.cb-edit form>button,.fa-bottom button,.on-tools label){border-radius:var(--ad-control)!important}
+html[data-tw-radius] .ad-layout .cb-edit summary{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .cb-edit[open] form{border-radius:calc(18px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .cb-grid{border-radius:calc(14px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .ap-status{border-radius:calc(17px * var(--tw-r))!important}
+html[data-tw-radius] .ad-layout .ex-table tbody tr{border-radius:calc(22px * var(--tw-r))!important}
+@media (max-width:1023px),(pointer:coarse),(hover:none){html[data-tw-radius] .ib-touch{border-radius:var(--tw-pill,999px)!important}}
+html[data-tw-radius] .ib-count{border-radius:var(--tw-pill,999px)!important}
+html[data-tw-radius] .ib-toolbar button{border-radius:calc(15px * var(--tw-r))!important}
+html[data-tw-radius] .ib-entry{border-radius:calc(18px * var(--tw-r))!important}
+html[data-tw-radius] .ib-state i{border-radius:50%!important}
+html[data-tw-radius] .ib-compose textarea{border-radius:calc(17px * var(--tw-r))!important}
+html[data-tw-radius] .ib-submit button{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .ib-history{border-radius:calc(24px * var(--tw-r))!important}
+html[data-tw-radius] .ib-audience{border-radius:calc(20px * var(--tw-r))!important}
+html[data-tw-radius] .ib-audience button{border-radius:calc(16px * var(--tw-r))!important}
+html[data-tw-radius] .ib-compose .ib-review{border-radius:calc(18px * var(--tw-r))!important}
 html[data-tw-radius] :is([data-slot=button],[data-slot=badge]).rounded-full{border-radius:var(--tw-pill,999px)!important}
 html[data-tw-light]:not(:has(.landing)){color-scheme:light;--text:#141414;--foreground:#141414;--muted:#6a6a6a;--muted-foreground:#6a6a6a;--popover-foreground:#141414}
 html[data-tw-light]:not(:has(.landing)) body{color:#141414}
@@ -1286,7 +1402,7 @@ html[data-tw-light]:not(:has(.landing)) .fb-field textarea::placeholder{color:#5
 html[data-tw-light]:not(:has(.landing)) .fb-field small{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .fb-reply{color:#3d3d3d!important}
 html[data-tw-light]:not(:has(.landing)) .fa-filter{background:#ffffff!important;color:#3d3d3d!important;border:1px solid #00000014!important}
-html[data-tw-light]:not(:has(.landing)) .fa-filter:hover{background:#ecece9!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .fa-filter:hover{background:#ecece9!important}}
 html[data-tw-light]:not(:has(.landing)) .fa-item{background:#ffffff!important;border:1px solid #0000000d!important}
 html[data-tw-light]:not(:has(.landing)) .fa-meta a{color:#141414!important}
 html[data-tw-light]:not(:has(.landing)) .fa-message{color:#141414!important}
@@ -1308,7 +1424,7 @@ html[data-tw-light]:not(:has(.landing)) .pl-more-retry{background:#ecece9!import
 html[data-tw-light]:not(:has(.landing)) .pl-more-retry:hover{background:#e2e2df!important}
 html[data-tw-light]:not(:has(.landing)) .fa-tabs{background:#ffffff!important;border:1px solid #0000000d!important}
 html[data-tw-light]:not(:has(.landing)) .fa-tab{color:#3d3d3d!important}
-html[data-tw-light]:not(:has(.landing)) .fa-tab:hover{color:#141414!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .fa-tab:hover{color:#141414!important}}
 html[data-tw-light]:not(:has(.landing)) .ex-kpis>div{background:#ffffff!important;border:1px solid #0000000d!important}
 html[data-tw-light]:not(:has(.landing)) .ex-group{background:#ffffff!important;border:1px solid #0000000d!important}
 html[data-tw-light]:not(:has(.landing)) .ex-bar{background:#ecece9!important}
@@ -1446,9 +1562,9 @@ html[data-tw-light]:not(:has(.landing)) .gh-empty{background:#ecece9!important;c
 html[data-tw-light]:not(:has(.landing)) .ap-search svg{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ap-search input{background:#ecece9!important}
 html[data-tw-light]:not(:has(.landing)) .ap-import{background:#ecece9!important;color:#141414!important}
-html[data-tw-light]:not(:has(.landing)) .ap-import:hover{background:#e2e2df!important;color:#141414!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ap-import:hover{background:#e2e2df!important;color:#141414!important}}
 html[data-tw-light]:not(:has(.landing)) .ap-import.is-quiet{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .ap-import.is-quiet:hover{background:#ecece9!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ap-import.is-quiet:hover{background:#ecece9!important}}
 html[data-tw-light]:not(:has(.landing)) .ap-roles-label{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ap-role-tag{background:#ecece9!important;color:#141414!important}
 html[data-tw-light]:not(:has(.landing)) .ap-role-tag button{background:#e2e2df!important;color:#5f5f5f!important}
@@ -1457,19 +1573,71 @@ html[data-tw-light]:not(:has(.landing)) .ap-role-add button:disabled{background:
 html[data-tw-light]:not(:has(.landing)) .ap-card{background:#ecece9!important}
 html[data-tw-light]:not(:has(.landing)) .ap-who a{color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ap-wa{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .ap-wa:hover{background:#e2e2df!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ap-wa:hover{background:#e2e2df!important}}
 html[data-tw-light]:not(:has(.landing)) .ap-facts span{background:#ffffff!important;color:#5f5f5f!important}
 html[data-tw-light]:not(:has(.landing)) .ap-status{background:#ffffff!important}
 html[data-tw-light]:not(:has(.landing)) .ap-status button{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .ap-status button:hover{color:#141414!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ap-status button:hover{color:#141414!important}}
 html[data-tw-light]:not(:has(.landing)) .ap-status button.is-on{background:#e2e2df!important;color:#141414!important}
 html[data-tw-light]:not(:has(.landing)) .ap-role-pick button{background:#ffffff!important;color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .ap-role-pick button:hover{background:#e2e2df!important;color:#141414!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ap-role-pick button:hover{background:#e2e2df!important;color:#141414!important}}
 html[data-tw-light]:not(:has(.landing)) .ap-note{background:#ffffff!important}
-html[data-tw-light]:not(:has(.landing)) .on-card{background:#ecece9!important}
-html[data-tw-light]:not(:has(.landing)) .on-details > span{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .on-details p{color:#5f5f5f!important}
-html[data-tw-light]:not(:has(.landing)) .on-details strong{color:#141414!important}
+html[data-tw-light]:not(:has(.landing)) .ad-nav{background:#ffffff!important;border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-links strong{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .ad-links .pl-chip[aria-current=page]{box-shadow:inset 0 1px 0 #00000045!important}
+html[data-tw-light]:not(:has(.landing)) .ad-links .pl-chip:not([data-active]){background:#ecece9!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ad-links .pl-chip:not([data-active]):hover{background:#e2e2df!important}}
+html[data-tw-light]:not(:has(.landing)) .ad-tile{box-shadow:inset 0 1px 0 #00000040,0 2px 4px #0002!important}
+html[data-tw-light]:not(:has(.landing)) .ad-links [aria-current] .ad-tile,html[data-tw-light]:not(:has(.landing)) .ad-nav label .ad-tile{background:#ffffff12!important}
+html[data-tw-light]:not(:has(.landing)) #ad-results:not([hidden]){background:#ecece9!important;border:1px solid #00000014!important}
+html[data-tw-light]:not(:has(.landing)) #ad-results [aria-selected=true]{background:#d6d6d2!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) #ad-results [role=option]:hover{background:#d6d6d2!important}}
+html[data-tw-light]:not(:has(.landing)) .cb-colors button,html[data-tw-light]:not(:has(.landing)) .cb-colors input[type=color]{border:1px solid #00000026!important}
+html[data-tw-light]:not(:has(.landing)) .cb-find input{background:#ecece9!important;border:1px solid #00000014!important}
+html[data-tw-light]:not(:has(.landing)) .cb-grid button{background:#ecece9!important;color:#3d3d3d!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .cb-grid button:hover{background:#e2e2df!important}}
+html[data-tw-light]:not(:has(.landing)) .cb-preview{background:#ffffff!important}
+html[data-tw-light]:not(:has(.landing)) .as-status{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .as-status strong,html[data-tw-light]:not(:has(.landing)) .as-status a,html[data-tw-light]:not(:has(.landing)) .as-status .as-online{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .as .st-seg a[aria-current]{box-shadow:inset 0 1px 0 #00000040!important}
+html[data-tw-light]:not(:has(.landing)) .as .st-card{border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-hint{color:#5f5f5f!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .fa-filters{background:#ffffff!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout :is(.fa-item,.ap-card,.ex-group,.ac-add,.ac-table-wrap,.ex-table-wrap,.ex-kpis>div){border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .fa-bottom{border-top:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .fa-bottom button{background:#e2e2df!important}
+html[data-tw-light]:not(:has(.landing)) .on-total,html[data-tw-light]:not(:has(.landing)) .on-leader{background:#ffffff!important;border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .on-roster{background:#ffffff!important;border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .on-tools label{background:#e2e2df!important}
+html[data-tw-light]:not(:has(.landing)) .on-filters button,html[data-tw-light]:not(:has(.landing)) .on-pager button{background:#e2e2df!important}
+html[data-tw-light]:not(:has(.landing)) .on-columns{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .on-rows .on-line+.on-line{border-top:1px solid #0000000d!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .on-rows .on-line:hover{background:#00000005!important}}
+html[data-tw-light]:not(:has(.landing)) .on-route{background:#e2e2df!important}
+html[data-tw-light]:not(:has(.landing)) .on-pager{border-top:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .ex-table th{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .ac-toggle i{background:#d6d6d2!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .ac-toggle i::after{background:#141414!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .cb-edit[open] form{background:#ecece9!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ad-layout :is(.fa-filter:not(.is-picked),.on-filters button[aria-pressed=false],.on-pager button:enabled,.cb-edit summary,.as-status a,.ap-role-pick button:not(.is-on)):hover{background:#e2e2df!important}}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ad-layout .ex-table tbody tr:hover{box-shadow:inset 0 0 0 1px #00000014!important}}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ad-layout .ac-toggle:enabled:hover i{box-shadow:0 0 0 4px #00000012!important}}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .ex-table tbody tr{background:#ffffff!important;border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .ex-table td[data-label]{border-top:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ad-layout .cb .ac-table td:nth-child(2){border-top:1px solid #0000000d!important}
+@media (max-width:1023px),(pointer:coarse),(hover:none){html[data-tw-light]:not(:has(.landing)) .ib-touch{background:#ecece9!important;border:1px solid #00000014!important}}
+html[data-tw-light]:not(:has(.landing)) .ib-toolbar button{background:#e2e2df!important}
+html[data-tw-light]:not(:has(.landing)) .ib-entry{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .ib-entry small{color:#3d3d3d!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ib-entry:hover,html[data-tw-light]:not(:has(.landing)) .ib-toolbar button:hover{background:#e2e2df!important}}
+html[data-tw-light]:not(:has(.landing)) .ib-compose textarea{background:#ecece9!important;border:1px solid #00000014!important}
+html[data-tw-light]:not(:has(.landing)) .ib-history{background:#ffffff!important;border:1px solid #0000000d!important}
+html[data-tw-light]:not(:has(.landing)) .ib-history article{border-top:1px solid #00000010!important}
+html[data-tw-light]:not(:has(.landing)) .ib-audience{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .ib-audience button{color:#3d3d3d!important}
+html[data-tw-light]:not(:has(.landing)) .ib-compose .ib-review{background:#ecece9!important}
+html[data-tw-light]:not(:has(.landing)) .ib-submit .ib-revise{background:#e2e2df!important}
+@media (hover:hover) and (pointer:fine){html[data-tw-light]:not(:has(.landing)) .ib-audience button[aria-pressed=false]:hover,html[data-tw-light]:not(:has(.landing)) .ib-submit .ib-revise:hover{background:#e2e2df!important}}
 html:not([data-tw-light]):not(:has(.landing)){--primary:#a7d8b1!important;--ring:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)){--mint:#a7d8b1!important;--lilac:#c9a3d6!important;--green:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .avatar{background:#cdaed8!important}
@@ -1582,18 +1750,18 @@ html:not([data-tw-light]):not(:has(.landing)) .fb-field textarea:focus{outline:2
 html:not([data-tw-light]):not(:has(.landing)) .fb-reply input{accent-color:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .fb-error{color:#d9767b!important}
 html:not([data-tw-light]):not(:has(.landing)) .fa-filter.is-picked{background:#a7d8b1!important}
-html:not([data-tw-light]):not(:has(.landing)) .fa-meta a:hover{color:#a7d8b1!important}
+@media (hover:hover) and (pointer:fine){html:not([data-tw-light]):not(:has(.landing)) .fa-meta a:hover{color:#a7d8b1!important}}
 html:not([data-tw-light]):not(:has(.landing)) .fa-kind{background:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .fa-kind.is-bug{background:#d9767b!important}
 html:not([data-tw-light]):not(:has(.landing)) .fa-kind.is-idea{background:#dccd92!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-notice{border:1px solid #a7d8b126!important;background:#a7d8b10d!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-notice.is-self,html:not([data-tw-light]):not(:has(.landing)) .ac-notice.is-invalid,html:not([data-tw-light]):not(:has(.landing)) .ac-notice.is-unavailable{border-color:#d9767b33!important;background:#d9767b0d!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-add input:focus{outline:2px solid #a7d8b1!important}
-html:not([data-tw-light]):not(:has(.landing)) .ac-add button{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ac-add>button{background:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-toggle[data-on]{color:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-toggle[data-on] i::after{background:#a7d8b1!important}
 html:not([data-tw-light]):not(:has(.landing)) .ac-remove{background:#d9767b12!important}
-html:not([data-tw-light]):not(:has(.landing)) .ac-remove:hover{background:#d9767b22!important}
+@media (hover:hover) and (pointer:fine){html:not([data-tw-light]):not(:has(.landing)) .ac-remove:hover:not(:disabled){background:#d9767b22!important}}
 html:not([data-tw-light]):not(:has(.landing)) .ac-request-badge{background:#d9767b1a!important}
 html:not([data-tw-light]):not(:has(.landing)) .hm-icon{background:#c9a3d6!important}
 html:not([data-tw-light]):not(:has(.landing)) .hk-icon{background:#d9767b!important}
@@ -1664,6 +1832,19 @@ html:not([data-tw-light]):not(:has(.landing)) .ap-card.is-rejected{box-shadow:in
 html:not([data-tw-light]):not(:has(.landing)) .ap-status button.is-interviewing.is-on{background:#dccd92!important}
 html:not([data-tw-light]):not(:has(.landing)) .ap-status button.is-rejected.is-on{background:#d9767b!important}
 html:not([data-tw-light]):not(:has(.landing)) .ap-role-pick button.is-on{background:#a9d1d6!important}
+@media (max-width:960px){html:not([data-tw-light]):not(:has(.landing)) .ad-nav label{background:#a7d8b1!important}}
+html:not([data-tw-light]):not(:has(.landing)) .cb-edit form>button{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .cb-grid button[aria-pressed=true]{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .as-status strong{background:#dccd92!important}
+html:not([data-tw-light]):not(:has(.landing)) .as .st-seg a[aria-current]{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ad-layout .fa-filter.is-picked{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .fa-bottom .fa-delete{background:#d9767b14!important}
+@media (hover:hover) and (pointer:fine){html:not([data-tw-light]):not(:has(.landing)) .fa-bottom .fa-delete:hover{background:#d9767b29!important}}
+html:not([data-tw-light]):not(:has(.landing)) .on-filters button[aria-pressed=true]{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ib-back{color:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ib-submit button:not(.ib-revise){background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ib-audience button[aria-pressed=true]{background:#a7d8b1!important}
+html:not([data-tw-light]):not(:has(.landing)) .ib-announcement{color:#a7d8b1!important}
 /* Pale red reads poorly on white; use a deeper red for return figures. */
 html[data-tw-light]:not(:has(.landing)) :is(.st-returns-lead strong,.st-correctors-score strong,.st-rbars-avg em){color:#c92a3a!important}
 html[data-tw-light]:not(:has(.landing)) .st-correctors-list li+li{border-top-color:#0000000f!important}

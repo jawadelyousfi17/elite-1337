@@ -17,7 +17,7 @@ const KINDS = [
 type Kind = typeof KINDS[number]['value'];
 const MAX = 2000;
 
-export function FeedbackButton({ login }: { login: string }) {
+export function FeedbackButton({ login, count, openInbox }: { login: string; count: string; openInbox: () => void }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<Kind>('bug');
@@ -31,10 +31,10 @@ export function FeedbackButton({ login }: { login: string }) {
   // "New!" over the floating buttons (the Remove me pill was added): 1 s after load, until a floating button has been
   // clicked twice (always in development), like the one on the navigation.
   const [isNew, setIsNew] = useState(false);
-  // The same flag shows the badge on the Remove me pill and the profile menu entry, through this attribute.
+  // The same flag shows the badge on the new floating actions and the profile menu entry, through this attribute.
   useEffect(() => { if (isNew) document.documentElement.dataset.floatingNew = ''; else delete document.documentElement.dataset.floatingNew; return () => { delete document.documentElement.dataset.floatingNew; }; }, [isNew]);
   useEffect(() => {
-    const KEY = 'floating-new-clicks';
+    const KEY = 'floating-inbox-clicks';
     const clicks = () => { try { return Number(localStorage.getItem(KEY) ?? 0); } catch { return 0; } };
     if (process.env.NODE_ENV !== 'development' && clicks() >= 2) return;
     const timer = setTimeout(() => setIsNew(true), 1000);
@@ -76,7 +76,7 @@ export function FeedbackButton({ login }: { login: string }) {
   };
 
   return <Dialog.Root open={open} onOpenChange={change}>
-    <Dialog.Trigger className="sv-pill fb-pill" aria-label="Feedback"><Image src="/assets/feedback/chat.webp" alt="" width={28} height={28}/><span>Feedback</span>{isNew && <em className="nav-new" aria-label="New feature">New!</em>}</Dialog.Trigger>
+    <Dialog.Trigger className="sv-pill fb-pill fb-main" aria-label={count ? `Feedback, ${count} unread in Inbox` : 'Feedback'}><Image src="/assets/feedback/chat.webp" alt="" width={28} height={28}/><span>Feedback</span>{count ? <b className="ib-count" aria-hidden="true">{count}</b> : isNew && <em className="nav-new" aria-label="New feature">New!</em>}</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="sv-overlay"/>
       <Dialog.Content className="sv-dialog" aria-busy={sending} aria-describedby={undefined}>
@@ -87,6 +87,10 @@ export function FeedbackButton({ login }: { login: string }) {
           <p className="sv-lead">Every report is read by the team.</p>
           <div className="sv-actions"><Dialog.Close className="sv-primary">Close</Dialog.Close></div>
         </div> : <form className="sv-step" onSubmit={send}>
+          <button className="ib-touch" type="button" disabled={sending} onClick={() => { change(false); openInbox(); }}>
+            <Image src="/assets/feedback/sent.webp" alt="" width={28} height={28}/>Inbox
+            {count ? <b className="ib-count">{count}</b> : isNew && <em className="nav-new">New!</em>}
+          </button>
           <Image className="fb-art" src="/assets/feedback/chat.webp" alt="" width={80} height={80}/>
           <Dialog.Title className="sv-title">Report a bug or share feedback</Dialog.Title>
           <p className="sv-lead">Tell us what went wrong or what would make Elite 1337 better.</p>

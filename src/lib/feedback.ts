@@ -85,6 +85,18 @@ export async function listFeedback(limit = 500): Promise<FeedbackEntry[] | null>
   }
 }
 
+/** Deletes exactly one report, treating a concurrent deletion as an already completed request. */
+export async function deleteFeedback(id: number) {
+  if (!process.env.DATABASE_URL || !Number.isSafeInteger(id) || id <= 0) return false;
+  try {
+    await ensureTable();
+    await sql()`delete from feedback where id = ${id}`;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const DISCORD_STYLE: Record<FeedbackKind, { title: string; color: number }> = {
   bug: { title: '🐞 Bug report', color: 0xff8a8f },
   idea: { title: '💡 Idea', color: 0xfff0b5 },
