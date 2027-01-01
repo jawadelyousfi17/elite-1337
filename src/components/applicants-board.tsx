@@ -24,7 +24,7 @@ function load(): Saved {
 }
 
 /** Reviews Wedesign applications from the Tally CSV; statuses, roles and notes live only in this browser's storage. */
-export function ApplicantsBoard() {
+export function ApplicantsBoard({ sample }: { sample?: { login: string; name: string | null }[] }) {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [profiles, setProfiles] = useState<Record<string, ApplicantProfile>>({});
   const [filter, setFilter] = useState<ApplicantStatus | 'all'>('all');
@@ -33,15 +33,24 @@ export function ApplicantsBoard() {
   const [notice, setNotice] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null);
 
-  useEffect(() => { setSaved(load()); }, []);
-  useEffect(() => { if (saved) try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage full or blocked: changes last for this visit */ } }, [saved]);
+  useEffect(() => {
+    if (!sample) { setSaved(load()); return; }
+    const applicants = sample.map(({ login }, i) => ({
+      id: String(i), login, promo: String(2025 - i % 3), interests: [DEFAULT_ROLES[i % DEFAULT_ROLES.length], DEFAULT_ROLES[(i + 1) % DEFAULT_ROLES.length]],
+      whatsapp: '', campus: ['Rabat', 'Khouribga', 'Benguerir'][i % 3], submittedAt: new Date(Date.now() - i * 86400000).toISOString(),
+    }));
+    const marks = Object.fromEntries(applicants.map((item, i) => [item.login, { status: STATUSES[i % STATUSES.length], roles: item.interests.slice(0, 1), note: '' }]));
+    setSaved({ applicants, marks, roles: DEFAULT_ROLES });
+    setProfiles(Object.fromEntries(sample.map(({ login, name }) => [login, { name, photo: null, level: 6, cohort: null, campus: null }])));
+  }, [sample]);
+  useEffect(() => { if (!sample && saved) try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage full or blocked: changes last for this visit */ } }, [saved, sample]);
   const logins = saved?.applicants.map((item) => item.login).join(',') ?? '';
   useEffect(() => {
-    if (!logins) return;
+    if (sample || !logins) return;
     let live = true;
     lookupApplicants(logins.split(',')).then((found) => { if (live) setProfiles(found); }).catch(() => {});
     return () => { live = false; };
-  }, [logins]);
+  }, [logins, sample]);
 
   const markOf = (login: string) => saved?.marks[login] ?? blank();
   const update = (login: string, change: Partial<Mark>) => setSaved((current) => current && { ...current, marks: { ...current.marks, [login]: { ...(current.marks[login] ?? blank()), ...change } } });
@@ -50,7 +59,7 @@ export function ApplicantsBoard() {
     const out: Record<string, number> = { all: saved?.applicants.length ?? 0 };
     for (const item of saved?.applicants ?? []) { const status = saved?.marks[item.login]?.status ?? 'new'; out[status] = (out[status] ?? 0) + 1; }
     return out;
-  }, [saved]);
+  }, [saved, sample]);
   const shown = useMemo(() => {
     const words = query.trim().toLowerCase();
     return (saved?.applicants ?? []).filter((item) => {
@@ -86,7 +95,7 @@ export function ApplicantsBoard() {
   }
 
   if (!saved) return null;
-  const picker = <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={importCsv}/>;
+  const picker = !sample && <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={importCsv}/>;
   if (!saved.applicants.length) return <section className="ap-empty">
     {picker}
     <KiwiNote><h2>No applicants yet</h2><p>{notice ?? 'Export the submissions from Tally as CSV and import the file here.'}</p></KiwiNote>
@@ -97,8 +106,8 @@ export function ApplicantsBoard() {
     {picker}
     <div className="ap-bar">
       <label className="ap-search"><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search login, name, interest or role" aria-label="Search applicants"/></label>
-      <button type="button" className="ap-import" onClick={() => file.current?.click()}><Upload size={15}/>Import CSV</button>
-      <button type="button" className="ap-import is-quiet" onClick={clearAll}><Trash size={15}/>Clear</button>
+      {!sample && <button type="button" className="ap-import" onClick={() => file.current?.click()}><Upload size={15}/>Import CSV</button>}
+      {!sample && <button type="button" className="ap-import is-quiet" onClick={clearAll}><Trash size={15}/>Clear</button>}
     </div>
     {notice && <p className="ac-notice">{notice}</p>}
     <div className="fa-filters" role="group" aria-label="Filter by status">
@@ -121,7 +130,7 @@ export function ApplicantsBoard() {
           <Avatar login={item.login} name={profile?.name} src={profile?.photo} size={48}/>
           <div className="ap-who">
             <strong>{profile?.name ?? item.login}</strong>
-            <a href={`https://profile.intra.42.fr/users/${item.login}`} target="_blank" rel="noopener noreferrer">{item.login}<ArrowUpRight size={12}/></a>
+            {sample ? <small>@{item.login}</small> : <a href={`https://profile.intra.42.fr/users/${item.login}`} target="_blank" rel="noopener noreferrer">{item.login}<ArrowUpRight size={12}/></a>}
           </div>
           {wa && <a className="ap-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label={`Send the meeting invite to ${item.login} on WhatsApp`} title={`Send the meeting invite (${item.whatsapp})`}><WhatsApp size={16}/></a>}
         </div>

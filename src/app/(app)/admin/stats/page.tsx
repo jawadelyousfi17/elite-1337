@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { ArrowDownRight, ArrowUpRight } from '@/components/icons';
+import { ArrowDownRight, ArrowUpRight, Users, Globe, Waves, BarChart } from '@/components/icons';
+import { previewStats } from '@/lib/site-stats-preview';
+import { isDemo } from '@/lib/demo';
 import { requireStudent } from '@/lib/guard';
 import { isAccessAdmin } from '@/lib/user-controls';
 import { siteStats, type DayPoint, type PromoRow } from '@/lib/site-stats';
@@ -41,43 +43,53 @@ function Delta({ now, before, period }: { now: number; before: number; period: S
 export default async function SiteStatsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requireStudent();
   if (!await isAccessAdmin(user.login)) notFound();
-  const period = parsePeriod((await searchParams).period);
-  const stats = await siteStats(period);
+  const query = await searchParams;
+  const period = parsePeriod(query.period);
+  const live = isDemo() || query.preview === '1' ? null : await siteStats(period);
+  const stats = live ?? previewStats(period);
+  const href = (value: StatsPeriod, preview: boolean) => {
+    const params = new URLSearchParams();
+    if (value !== 'today') params.set('period', value);
+    if (preview) params.set('preview', '1');
+    return '/admin/stats' + (params.size ? '?' + params : '');
+  };
 
-  return <main className="shell st as">
-    <header className="st-top">
-      <div>
-        <h1>Site stats</h1>
-        <p>Counted by Elite 1337 itself · Morocco time{stats && <> · <span className="as-online"><i aria-hidden="true"/>{fmt(stats.online)} online now</span></>}</p>
-      </div>
-      <nav className="st-seg" aria-label="Period">
-        {STATS_PERIODS.map((value) => <Link key={value} href={value === 'today' ? '/admin/stats' : `/admin/stats?period=${value}`} aria-current={period === value ? 'true' : undefined}>{PERIOD_LABEL[value]}</Link>)}
-      </nav>
-    </header>
-    <AdminTabs current="/admin/stats"/>
+  return <div className="shell ad-layout">
+    <AdminTabs preview={query.preview === '1'} current="/admin/stats"/>
+    <main className="st as">
+      <header className="st-top">
+        <div className="as-status">
+          <span className="as-online"><i aria-hidden="true"/>{fmt(stats.online)} {live ? 'online now' : 'online in sample'}</span>
+          <span>Morocco time</span>
+          {!live && <strong>Sample data</strong>}
+          {!isDemo() && (live || query.preview === '1') && <Link href={href(period, !!live)} scroll={false}>{live ? 'Preview sample' : 'Exit preview'}</Link>}
+        </div>
+        <nav data-keep-scroll className="st-seg" aria-label="Period">
+          {STATS_PERIODS.map((value) => <Link key={value} scroll={false} href={href(value, query.preview === '1')} aria-current={period === value ? 'true' : undefined}>{PERIOD_LABEL[value]}</Link>)}
+        </nav>
+      </header>
 
-    {!stats ? <p className="fa-empty">Stats are unavailable. Check DATABASE_URL.</p> : <>
-      <section className="st-kpis as-kpis" aria-label="Key numbers">
-        <div className="st-kpi"><div><span className="st-kpi-label">Students signed in</span><strong>{fmt(stats.totals.students)}</strong><small>{ratio(stats.totals.studentVisits, stats.totals.students).toFixed(1)} visits per student</small></div></div>
-        <div className="st-kpi is-blue"><div><span className="st-kpi-label">Visitors</span><strong>{fmt(stats.totals.visitors)}</strong><small><Delta now={stats.totals.visitors} before={stats.previous.visitors} period={period}/></small></div></div>
-        <div className="st-kpi is-gold"><div><span className="st-kpi-label">Visits</span><strong>{fmt(stats.totals.visits)}</strong><small>{ratio(stats.totals.views, stats.totals.visits).toFixed(1)} pages per visit</small></div></div>
-        <div className="st-kpi is-coral"><div><span className="st-kpi-label">Page views</span><strong>{fmt(stats.totals.views)}</strong><small><Delta now={stats.totals.views} before={stats.previous.views} period={period}/></small></div></div>
-      </section>
+        <section className="st-kpis as-kpis" aria-label="Key numbers">
+          <div className="st-kpi"><div><span className="st-kpi-label"><span className="ad-tile" data-tone="green"><Users size={17} weight="bold"/></span>Students signed in</span><strong>{fmt(stats.totals.students)}</strong><small>{ratio(stats.totals.studentVisits, stats.totals.students).toFixed(1)} visits per student</small></div></div>
+          <div className="st-kpi is-blue"><div><span className="st-kpi-label"><span className="ad-tile" data-tone="blue"><Globe size={17} weight="bold"/></span>Visitors</span><strong>{fmt(stats.totals.visitors)}</strong><small><Delta now={stats.totals.visitors} before={stats.previous.visitors} period={period}/></small></div></div>
+          <div className="st-kpi is-gold"><div><span className="st-kpi-label"><span className="ad-tile" data-tone="gold"><Waves size={17} weight="bold"/></span>Visits</span><strong>{fmt(stats.totals.visits)}</strong><small>{ratio(stats.totals.views, stats.totals.visits).toFixed(1)} pages per visit</small></div></div>
+          <div className="st-kpi is-coral"><div><span className="st-kpi-label"><span className="ad-tile" data-tone="violet"><BarChart size={17} weight="bold"/></span>Page views</span><strong>{fmt(stats.totals.views)}</strong><small><Delta now={stats.totals.views} before={stats.previous.views} period={period}/></small></div></div>
+        </section>
 
-      <div className="st-row as-row">
-        <Card id="as-views" title="Page views" note={stats.hourly ? 'Per hour, today' : `Per day, ${PERIOD_LABEL[period]}`}><Bars points={stats.series} hourly={stats.hourly} metric="views" unit="page views"/></Card>
-        <Card id="as-students" title="Students signed in" note={stats.hourly ? 'Per hour, today' : `Per day, ${PERIOD_LABEL[period]}`}><Bars points={stats.series} hourly={stats.hourly} metric="students" unit="students" tone="is-sky"/></Card>
-      </div>
+        <div className="st-row as-row">
+          <Card id="as-views" title="Page views" note={stats.hourly ? 'Per hour, today' : `Per day, ${PERIOD_LABEL[period]}`}><Bars points={stats.series} hourly={stats.hourly} metric="views" unit="page views"/></Card>
+          <Card id="as-students" title="Students signed in" note={stats.hourly ? 'Per hour, today' : `Per day, ${PERIOD_LABEL[period]}`}><Bars points={stats.series} hourly={stats.hourly} metric="students" unit="students" tone="is-sky"/></Card>
+        </div>
 
-      <div className="st-row as-row is-wide-left">
-        <Card id="as-promos" title="Landing banners" note={PERIOD_LABEL[period]}>
-          {!stats.promos.length ? <p className="as-empty">No banner clicks yet in this period.</p> : <div className="as-promos">{stats.promos.map((row) => <Promo key={row.promo} row={row}/>)}</div>}
-        </Card>
-        <Card id="as-pages" title="Top pages" note={PERIOD_LABEL[period]}><Pages pages={stats.pages}/></Card>
-      </div>
-      <p className="as-foot">Visitors are browsers, visits end after 30 idle minutes, and students are counted once each by a private key, never by login. Local and preview runs are not counted.</p>
-    </>}
-  </main>;
+        <div className="st-row as-row is-wide-left">
+          <Card id="as-promos" title="Landing banners" note={PERIOD_LABEL[period]}>
+            {!stats.promos.length ? <p className="as-empty">No banner clicks yet in this period.</p> : <div className="as-promos">{stats.promos.map((row) => <Promo key={row.promo} row={row}/>)}</div>}
+          </Card>
+          <Card id="as-pages" title="Top pages" note={PERIOD_LABEL[period]}><Pages pages={stats.pages}/></Card>
+        </div>
+        <p className="as-foot">{!live && <>These fictional numbers are for design preview only. </>}Visitors are browsers, visits end after 30 idle minutes, and students are counted once each by a private key, never by login. Local and preview runs are not counted.</p>
+      </main>
+  </div>;
 }
 
 /** One series per chart (page views, or students), so each keeps a single scale. */

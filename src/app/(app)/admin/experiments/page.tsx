@@ -1,3 +1,6 @@
+import { Users, ChatText, BarChart, Waves } from '@/components/icons';
+import { isDemo } from '@/lib/demo';
+import { PreviewBar, sampleExperiment, type PreviewParams } from '../preview';
 import { notFound } from 'next/navigation';
 import { requireStudent } from '@/lib/guard';
 import { isAccessAdmin } from '@/lib/user-controls';
@@ -13,43 +16,43 @@ const NAME: Record<ScrollMode, string> = { pages: 'Page numbers', infinite: 'Inf
 const pct = (part: number, whole: number) => whole ? `${Math.round(part / whole * 100)}%` : '—';
 
 /** Leaderboard A/B test results, readable only by the logins in ADMIN_LOGINS; everyone else gets a 404. */
-export default async function ExperimentsPage() {
+export default async function ExperimentsPage({ searchParams }: { searchParams: Promise<PreviewParams> }) {
   const user = await requireStudent();
   if (!await isAccessAdmin(user.login)) notFound();
-  const results = await rankTestResults();
-  const totals = results?.summary.reduce((sum, row) => ({ seen: sum.seen + row.seen, answered: sum.answered + row.answered }), { seen: 0, answered: 0 });
+  const preview = isDemo() || (await searchParams).preview === '1';
+  const live = preview ? null : await rankTestResults();
+  const sample = live === null;
+  const results = live ?? sampleExperiment();
+  const totals = results.summary.reduce((sum, row) => ({ seen: sum.seen + row.seen, answered: sum.answered + row.answered }), { seen: 0, answered: 0 });
   // Final preference: who kept page numbers plus who switched to them, and the same for infinite scroll.
-  const prefer = (mode: ScrollMode) => results?.summary.reduce((sum, row) => sum + (row.variant === mode ? row.keep : row.switched), 0) ?? 0;
+  const prefer = (mode: ScrollMode) => results.summary.reduce((sum, row) => sum + (row.variant === mode ? row.keep : row.switched), 0);
 
-  return <main className="shell of fa">
-    <header className="of-head">
-      <h1>Experiments</h1>
-      <p>Finished leaderboard A/B test: half the students got page numbers, half got infinite scroll. Infinite scroll is now the default for everyone.</p>
-    </header>
-    <AdminTabs current="/admin/experiments"/>
-    <h2 className="ex-sub">Page numbers or infinite scroll</h2>
-    {!results || !totals ? <p className="fa-empty">Results are unavailable. Check DATABASE_URL.</p> : <>
-      <section className="ex-kpis" aria-label="Overall">
-        <div><span>Students in the test</span><strong>{totals.seen}</strong></div>
-        <div><span>Answered</span><strong>{totals.answered}</strong><small>{pct(totals.answered, totals.seen)} of them</small></div>
-        <div><span>Prefer page numbers</span><strong>{prefer('pages')}</strong><small>{pct(prefer('pages'), totals.answered)} of answers</small></div>
-        <div><span>Prefer infinite scroll</span><strong>{prefer('infinite')}</strong><small>{pct(prefer('infinite'), totals.answered)} of answers</small></div>
-      </section>
-      <section className="ex-groups" aria-label="By group">{results.summary.map((row) => <Group key={row.variant} row={row}/>)}</section>
-      <h2 className="ex-sub">Students</h2>
-      {!results.people.length ? <p className="fa-empty">Nobody opened the leaderboard during the test.</p> : <div className="ex-table-wrap"><table className="ex-table">
-        <thead><tr><th>Login</th><th>Got</th><th>Answer</th><th>Visits</th><th>First visit</th><th>Answered</th></tr></thead>
-        <tbody>{results.people.map((person) => <tr key={person.login}>
-          <td><a href={`https://profile.intra.42.fr/users/${encodeURIComponent(person.login)}`} target="_blank" rel="noreferrer">{person.login}</a></td>
-          <td>{NAME[person.variant]}</td>
-          <td>{person.choice ? <span className={cn('ex-choice', `is-${person.choice}`)}>{person.choice === 'keep' ? 'Kept it' : 'Switched'}</span> : <span className="ex-muted">—</span>}</td>
-          <td>{person.views}</td>
-          <td title={person.firstSeen}>{timeAgo(person.firstSeen)}</td>
-          <td title={person.answeredAt ?? ''}>{person.answeredAt ? timeAgo(person.answeredAt) : <span className="ex-muted">never</span>}</td>
-        </tr>)}</tbody>
-      </table></div>}
-    </>}
-  </main>;
+  return <div className="shell ad-layout">
+    <AdminTabs preview={preview} current="/admin/experiments"/>
+    <main className="of fa">
+      <PreviewBar sample={sample} path="/admin/experiments"/>
+      <h2 className="ex-sub">Page numbers or infinite scroll</h2>
+        <section className="ex-kpis" aria-label="Overall">
+          <div><span className="ad-tile" data-tone="green"><Users size={17}/></span><span>Students in the test</span><strong>{totals.seen}</strong></div>
+          <div><span className="ad-tile" data-tone="blue"><ChatText size={17}/></span><span>Answered</span><strong>{totals.answered}</strong><small>{pct(totals.answered, totals.seen)} of them</small></div>
+          <div><span className="ad-tile" data-tone="violet"><BarChart size={17}/></span><span>Prefer page numbers</span><strong>{prefer('pages')}</strong><small>{pct(prefer('pages'), totals.answered)} of answers</small></div>
+          <div><span className="ad-tile" data-tone="orange"><Waves size={17}/></span><span>Prefer infinite scroll</span><strong>{prefer('infinite')}</strong><small>{pct(prefer('infinite'), totals.answered)} of answers</small></div>
+        </section>
+        <section className="ex-groups" aria-label="By group">{results.summary.map((row) => <Group key={row.variant} row={row}/>)}</section>
+        <h2 className="ex-sub">Students</h2>
+        {!results.people.length ? <p className="fa-empty">Nobody opened the leaderboard during the test.</p> : <div className="ex-table-wrap"><table className="ex-table">
+          <thead><tr><th>Login</th><th>Got</th><th>Answer</th><th>Visits</th><th>First visit</th><th>Answered</th></tr></thead>
+          <tbody>{results.people.map((person) => <tr key={person.login}>
+            <td>{sample ? person.login : <a href={`https://profile.intra.42.fr/users/${encodeURIComponent(person.login)}`} target="_blank" rel="noreferrer">{person.login}</a>}</td>
+            <td data-label="Group">{NAME[person.variant]}</td>
+            <td data-label="Answer">{person.choice ? <span className={cn('ex-choice', `is-${person.choice}`)}>{person.choice === 'keep' ? 'Kept it' : 'Switched'}</span> : <span className="ex-muted">—</span>}</td>
+            <td data-label="Visits">{person.views}</td>
+            <td data-label="First visit" title={person.firstSeen}>{timeAgo(person.firstSeen)}</td>
+            <td data-label="Answered" title={person.answeredAt ?? ''}>{person.answeredAt ? timeAgo(person.answeredAt) : <span className="ex-muted">never</span>}</td>
+          </tr>)}</tbody>
+        </table></div>}
+      </main>
+  </div>;
 }
 
 function Group({ row }: { row: RankTestSummary }) {

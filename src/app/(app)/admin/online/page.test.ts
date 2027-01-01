@@ -22,12 +22,12 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 it('accepts the shared admin policy, including database-granted administrators', async () => {
   vi.mocked(isAccessAdmin).mockResolvedValue(true);
-  expect(await OnlinePage()).toBeTruthy();
+  expect(await OnlinePage({ searchParams: Promise.resolve({}) })).toBeTruthy();
   expect(isAccessAdmin).toHaveBeenCalledWith('database-admin');
 });
 it('rejects non-admins before reading presence', async () => {
   vi.mocked(isAccessAdmin).mockResolvedValue(false);
-  await expect(OnlinePage()).rejects.toThrow('404');
+  await expect(OnlinePage({ searchParams: Promise.resolve({}) })).rejects.toThrow('404');
   expect(onlineUsers).not.toHaveBeenCalled();
 });
 
@@ -35,19 +35,19 @@ it('fills older sessions from the shared rankings, including blackholed students
   vi.mocked(isAccessAdmin).mockResolvedValue(true);
   vi.mocked(onlineUsers).mockResolvedValue([{ id: '900000001', login: 'student', name: 'student', photo: null, path: '/stats', seenAt: '' }]);
   vi.mocked(loadRankingDataset).mockResolvedValue({ status: 'ready', data: { students: [], blackholed: [{ id: 900000001, displayName: 'Full Name', photo: '/users/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/test.jpg' }] } } as never);
-  const html = (await import('react-dom/server')).renderToStaticMarkup(await OnlinePage());
+  const html = (await import('react-dom/server')).renderToStaticMarkup(await OnlinePage({ searchParams: Promise.resolve({}) }));
   expect(html).toContain('Full Name');
 });
-it('renders existing details when rankings are unavailable and skips rankings for complete sessions', async () => {
+it('renders existing details when rankings are unavailable and uses rankings for campus membership even with complete sessions', async () => {
   vi.mocked(isAccessAdmin).mockResolvedValue(true);
   const user = { id: '900000001', login: 'student', name: 'student', photo: null, path: '/stats', seenAt: '' };
   vi.mocked(onlineUsers).mockResolvedValue([user]);
-  expect(await OnlinePage()).toBeTruthy();
+  expect(await OnlinePage({ searchParams: Promise.resolve({}) })).toBeTruthy();
   expect(loadRankingDataset).toHaveBeenCalledTimes(1);
   vi.mocked(loadRankingDataset).mockClear();
   vi.mocked(onlineUsers).mockResolvedValue([{ ...user, name: 'Full Name', photo: 'photo' }]);
-  expect(await OnlinePage()).toBeTruthy();
-  expect(loadRankingDataset).not.toHaveBeenCalled();
+  expect(await OnlinePage({ searchParams: Promise.resolve({}) })).toBeTruthy();
+  expect(loadRankingDataset).toHaveBeenCalledTimes(1);
 });
 it('does not keep the page waiting on a stalled ranking refresh', async () => {
   vi.useFakeTimers();
@@ -55,8 +55,18 @@ it('does not keep the page waiting on a stalled ranking refresh', async () => {
     vi.mocked(isAccessAdmin).mockResolvedValue(true);
     vi.mocked(onlineUsers).mockResolvedValue([{ id: '900000001', login: 'student', name: null, photo: null, path: '/stats', seenAt: '' }]);
     vi.mocked(loadRankingDataset).mockReturnValue(new Promise(() => {}));
-    const page = OnlinePage();
+    const page = OnlinePage({ searchParams: Promise.resolve({}) });
     await vi.advanceTimersByTimeAsync(1500);
     expect(await page).toBeTruthy();
   } finally { vi.useRealTimers(); }
+});
+
+it('keeps sample sessions separate from live presence and ranking lookups', async () => {
+  vi.mocked(isAccessAdmin).mockResolvedValue(true);
+  const page = await OnlinePage({ searchParams: Promise.resolve({ preview: '1' }) });
+  const html = (await import('react-dom/server')).renderToStaticMarkup(page);
+  expect(html).toContain('Sample data');
+  expect(html).not.toContain('profile.intra.42.fr');
+  expect(onlineUsers).not.toHaveBeenCalled();
+  expect(loadRankingDataset).not.toHaveBeenCalled();
 });
